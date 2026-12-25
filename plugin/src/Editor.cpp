@@ -43,6 +43,9 @@ constexpr const char* fontName = "Segoe UI";
 constexpr const char* fontName = "DejaVu Sans";
 #endif
 
+// Steinberg asks for these very words, in every language.
+constexpr const char* trademark = "VST is a registered trademark of Steinberg Media Technologies GmbH.";
+
 const std::array<std::string, 4> protocolNames{"Icecast", "Icecast 1.x", "SHOUTcast", "RoarAudio"};
 const std::array<std::string, 2> formatNames{"MP3", "OGG Vorbis"};
 
@@ -396,6 +399,9 @@ void Editor::showAbout()
     addButton(*page, box(352, 270, 190, 34), TextId::ReportProblem, plainColour, [this] { controller_.openPage(reportProblemUrl); });
     // The page cannot go while one of its buttons is still working: the timer takes it away.
     addButton(*page, box(150, 320, 120, 34), TextId::Close, startColour, [this] { isAboutLeaving_ = true; });
+    auto* notice = makeParagraph(box(150, 372, 400, 44), quietColour);
+    notice->setText(trademark);
+    page->addView(notice);
     about_ = frame->beginModalViewSession(page);
 }
 
