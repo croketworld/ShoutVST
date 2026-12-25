@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <charconv>
+#include <cstdlib>
 
 namespace shoutvst {
 namespace {
@@ -58,6 +59,13 @@ StreamError validateAudio(const Settings& settings)
 }
 
 } // namespace
+
+int closestBitrate(AudioFormat format, int sampleRate, int wanted)
+{
+    const auto accepted = bitratesFor(format, sampleRate);
+    const auto closest = std::ranges::min_element(accepted, {}, [wanted](int bitrate) { return std::abs(bitrate - wanted); });
+    return closest == accepted.end() ? 0 : *closest;
+}
 
 std::span<const int> acceptedSampleRates()
 {

@@ -15,6 +15,9 @@ StreamError validate(const Settings& settings);
 /// It is empty when the format does not accept that sample rate.
 std::span<const int> bitratesFor(AudioFormat format, int sampleRate);
 
+/// Returns the accepted bitrate that is closest to the wanted one, or 0 if none is accepted.
+int closestBitrate(AudioFormat format, int sampleRate, int wanted);
+
 /// Returns the sample rates, in hertz, that both formats accept.
 std::span<const int> acceptedSampleRates();
 

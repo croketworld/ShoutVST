@@ -57,3 +57,10 @@ function(shoutvst_own_code target)
     target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
   endif()
 endfunction()
+
+# The headers of the SDK do not follow our warnings.
+function(shoutvst_quiet_sdk_headers target)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /external:anglebrackets /external:W0 /utf-8)
+  endif()
+endfunction()

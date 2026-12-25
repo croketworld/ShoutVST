@@ -91,3 +91,12 @@ TEST_CASE("A field cannot write more lines in the request")
     CHECK(singleLine("  Niño y \xC3\xA9l \n") == "Niño y \xC3\xA9l");
     CHECK(singleLine("\n\t").empty());
 }
+
+TEST_CASE("Another format keeps the closest bitrate")
+{
+    CHECK(closestBitrate(AudioFormat::Mp3, 44100, 96) == 96);
+    CHECK(closestBitrate(AudioFormat::Mp3, 44100, 100) == 96);
+    CHECK(closestBitrate(AudioFormat::Mp3, 44100, 9999) == bitratesFor(AudioFormat::Mp3, 44100).back());
+    CHECK(closestBitrate(AudioFormat::Mp3, 44100, -1) == bitratesFor(AudioFormat::Mp3, 44100).front());
+    CHECK(closestBitrate(AudioFormat::Mp3, 12345, 96) == 0);
+}
