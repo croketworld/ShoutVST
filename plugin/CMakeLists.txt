@@ -58,6 +58,6 @@ if(CRKWSHOUT_TESTS)
 
   # Steinberg's own checks, on the plug-in as the audio programs load it.
   add_custom_target(crkwshout_checks ALL DEPENDS crkwshout validator)
-  add_test(NAME vst3_validator COMMAND validator $<TARGET_PROPERTY:crkwshout,SMTG_PLUGIN_PACKAGE_PATH>)
+  add_test(NAME vst3_validator COMMAND validator $<TARGET_GENEX_EVAL:crkwshout,$<TARGET_PROPERTY:crkwshout,SMTG_PLUGIN_PACKAGE_PATH>>)
   set_tests_properties(vst3_validator PROPERTIES TIMEOUT 180)
 endif()
