@@ -3,7 +3,7 @@
 #include <cmath>
 #include <numbers>
 
-namespace shoutvst::test {
+namespace crkwshout::test {
 
 std::vector<float> tone(double frequency, int sampleRate, std::size_t frames, float amplitude)
 {
@@ -28,4 +28,4 @@ double strength(std::span<const float> interleaved, std::size_t channel, double 
     return 2 * std::hypot(sine, cosine) / static_cast<double>(frames);
 }
 
-} // namespace shoutvst::test
+} // namespace crkwshout::test

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Why a broadcast could not start, or why it stopped.
 enum class StreamError {
@@ -20,4 +20,4 @@ enum class StreamError {
     NetworkTooSlow
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

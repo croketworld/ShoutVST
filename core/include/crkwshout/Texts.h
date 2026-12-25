@@ -1,11 +1,11 @@
 #pragma once
 
-#include "shoutvst/Language.h"
-#include "shoutvst/StreamStatus.h"
+#include "crkwshout/Language.h"
+#include "crkwshout/StreamStatus.h"
 
 #include <string>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Texts of the window.
 enum class TextId {
@@ -28,4 +28,4 @@ const char* text(StreamError error, Language language);
 /// Returns the line that tells how the broadcast is going.
 std::string describe(const StreamStatus& status, Language language);
 
-} // namespace shoutvst
+} // namespace crkwshout

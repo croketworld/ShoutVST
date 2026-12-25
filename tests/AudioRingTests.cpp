@@ -1,11 +1,11 @@
-#include "shoutvst/AudioRing.h"
+#include "crkwshout/AudioRing.h"
 
 #include <doctest/doctest.h>
 
 #include <thread>
 #include <vector>
 
-using shoutvst::AudioRing;
+using crkwshout::AudioRing;
 
 TEST_CASE("The queue gives back the audio in order, also when it goes round")
 {

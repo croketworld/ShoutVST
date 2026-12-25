@@ -4,7 +4,7 @@
 #include <span>
 #include <vector>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Turns interleaved stereo audio into the bytes sent to the server.
 class IEncoder {
@@ -22,4 +22,4 @@ public:
     virtual void finish(std::vector<std::uint8_t>& output) = 0;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

@@ -3,7 +3,7 @@
 #include "Messages.h"
 #include "PluginIds.h"
 #include "StateStream.h"
-#include "shoutvst/SettingsCodec.h"
+#include "crkwshout/SettingsCodec.h"
 
 #include <algorithm>
 #include <cmath>
@@ -11,7 +11,7 @@
 
 using namespace Steinberg;
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 namespace {
 
 constexpr int32 stereo = 2;
@@ -155,4 +155,4 @@ void Processor::answerStatus()
     sendMessage(answer);
 }
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

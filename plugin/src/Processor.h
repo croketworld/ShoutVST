@@ -1,13 +1,13 @@
 #pragma once
 
-#include "shoutvst/Settings.h"
-#include "shoutvst/Streamer.h"
+#include "crkwshout/Settings.h"
+#include "crkwshout/Streamer.h"
 
 #include <public.sdk/source/vst/vstaudioeffect.h>
 
 #include <mutex>
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 
 /// The audio side: lets the sound through untouched and leaves a copy for the broadcast.
 class Processor final : public Steinberg::Vst::AudioEffect {
@@ -36,4 +36,4 @@ private:
     Streamer streamer_;
 };
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

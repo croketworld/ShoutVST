@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace shoutvst {
+namespace crkwshout {
 namespace {
 
 // LAME's own worst case for what one call can write, besides 1.25 bytes per frame.
@@ -69,4 +69,4 @@ void Mp3Encoder::finish(std::vector<std::uint8_t>& output)
     lame_.reset();
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

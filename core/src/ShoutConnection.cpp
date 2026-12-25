@@ -1,13 +1,13 @@
-#include "shoutvst/ShoutConnection.h"
+#include "crkwshout/ShoutConnection.h"
 
 #include "ShoutLibrary.h"
-#include "shoutvst/SettingsValidator.h"
+#include "crkwshout/SettingsValidator.h"
 
 #include <shout/shout.h>
 
 #include <initializer_list>
 
-namespace shoutvst {
+namespace crkwshout {
 namespace {
 
 unsigned int protocolCode(Protocol protocol)
@@ -63,7 +63,7 @@ int configure(shout_t* shout, const Settings& settings)
         shout_set_user(shout, settings.user.c_str()),
         shout_set_password(shout, settings.password.c_str()),
         shout_set_mount(shout, singleLine(settings.mount).c_str()),
-        shout_set_agent(shout, "ShoutVST"),
+        shout_set_agent(shout, "CrkwShout"),
         shout_set_public(shout, 1),
         shout_set_content_format(shout, formatCode(settings.format), SHOUT_USAGE_AUDIO, nullptr),
         shout_set_nonblocking(shout, 1)});
@@ -150,4 +150,4 @@ void ShoutConnection::close()
     handle_.reset();
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

@@ -2,9 +2,9 @@
 
 #include <string>
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 
 /// Opens a web page in the browser of the user.
 void openPage(const std::string& address);
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

@@ -1,8 +1,8 @@
-#include "shoutvst/SettingsValidator.h"
+#include "crkwshout/SettingsValidator.h"
 
 #include <doctest/doctest.h>
 
-using namespace shoutvst;
+using namespace crkwshout;
 
 namespace {
 

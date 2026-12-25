@@ -22,7 +22,7 @@ FetchContent_Declare(vorbis
   SOURCE_SUBDIR none)
 FetchContent_MakeAvailable(lame shout ogg vorbis)
 
-if(SHOUTVST_TESTS)
+if(CRKWSHOUT_TESTS)
   FetchContent_Declare(doctest
     GIT_REPOSITORY https://github.com/doctest/doctest.git
     GIT_TAG 2d0a9359a60c51affe2a9bebb1be1dca47868151 # v2.5.3
@@ -30,7 +30,7 @@ if(SHOUTVST_TESTS)
   FetchContent_MakeAvailable(doctest)
 endif()
 
-if(SHOUTVST_PLUGIN)
+if(CRKWSHOUT_PLUGIN)
   FetchContent_Declare(vst3sdk
     GIT_REPOSITORY https://github.com/steinbergmedia/vst3sdk.git
     GIT_TAG 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96 # v3.8.1_build_84
@@ -40,7 +40,7 @@ if(SHOUTVST_PLUGIN)
 endif()
 
 # Third-party code is not ours to clean up: its warnings are silenced.
-function(shoutvst_third_party target)
+function(crkwshout_third_party target)
   if(MSVC)
     target_compile_options(${target} PRIVATE /W0)
     target_compile_definitions(${target} PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS _WINSOCK_DEPRECATED_NO_WARNINGS)
@@ -50,7 +50,7 @@ function(shoutvst_third_party target)
 endfunction()
 
 # Our own code builds without a single warning.
-function(shoutvst_own_code target)
+function(crkwshout_own_code target)
   if(MSVC)
     target_compile_options(${target} PRIVATE /W4 /WX /utf-8 /permissive-)
   else()
@@ -59,7 +59,7 @@ function(shoutvst_own_code target)
 endfunction()
 
 # The headers of the SDK do not follow our warnings.
-function(shoutvst_quiet_sdk_headers target)
+function(crkwshout_quiet_sdk_headers target)
   if(MSVC)
     target_compile_options(${target} PRIVATE /external:anglebrackets /external:W0 /utf-8)
   endif()

@@ -1,4 +1,4 @@
-add_executable(shoutvst_tests
+add_executable(crkwshout_tests
   main.cpp
   FakeServer.cpp
   Signals.cpp
@@ -11,12 +11,12 @@ add_executable(shoutvst_tests
   StreamerTests.cpp
   TextsTests.cpp)
 
-target_include_directories(shoutvst_tests SYSTEM PRIVATE ${doctest_SOURCE_DIR})
-target_link_libraries(shoutvst_tests PRIVATE shoutvst_core shoutvst_vorbis)
+target_include_directories(crkwshout_tests SYSTEM PRIVATE ${doctest_SOURCE_DIR})
+target_link_libraries(crkwshout_tests PRIVATE crkwshout_core crkwshout_vorbis)
 if(WIN32)
-  target_link_libraries(shoutvst_tests PRIVATE ws2_32)
+  target_link_libraries(crkwshout_tests PRIVATE ws2_32)
 endif()
-shoutvst_own_code(shoutvst_tests)
+crkwshout_own_code(crkwshout_tests)
 
-add_test(NAME shoutvst_tests COMMAND shoutvst_tests)
-set_tests_properties(shoutvst_tests PROPERTIES TIMEOUT 180)
+add_test(NAME crkwshout_tests COMMAND crkwshout_tests)
+set_tests_properties(crkwshout_tests PROPERTIES TIMEOUT 180)

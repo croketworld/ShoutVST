@@ -1,8 +1,8 @@
-#include "shoutvst/SettingsCodec.h"
+#include "crkwshout/SettingsCodec.h"
 
 #include <doctest/doctest.h>
 
-using namespace shoutvst;
+using namespace crkwshout;
 
 TEST_CASE("The settings come back as they were saved, without the password")
 {
@@ -36,7 +36,7 @@ TEST_CASE("A text that is not ours is not read")
 
 TEST_CASE("What is missing, unknown or damaged does not prevent reading the rest")
 {
-    const auto read = decodeSettings("ShoutVST settings 1\nhost=radio.example\nnew=1\nport=abc\nprotocol=other\nrubbish\ngenre=Jazz");
+    const auto read = decodeSettings("CrkwShout settings 1\nhost=radio.example\nnew=1\nport=abc\nprotocol=other\nrubbish\ngenre=Jazz");
     REQUIRE(read);
     CHECK(read->host == "radio.example");
     CHECK(read->genre == "Jazz");

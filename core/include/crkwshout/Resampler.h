@@ -5,7 +5,7 @@
 #include <span>
 #include <vector>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Changes the sample rate of interleaved stereo audio that arrives in pieces.
 class Resampler {
@@ -31,4 +31,4 @@ private:
     std::vector<float> waiting_;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

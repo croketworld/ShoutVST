@@ -2,7 +2,7 @@
 
 #include <chrono>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Waiting times of the broadcasting thread. The tests use shorter ones.
 struct StreamerTimes {
@@ -12,4 +12,4 @@ struct StreamerTimes {
     std::chrono::milliseconds pause{10};      ///< Between two looks at the audio queue.
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

@@ -13,7 +13,7 @@
 extern char** environ;
 #endif
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 
 #ifdef _WIN32
 
@@ -37,4 +37,4 @@ void openPage(const std::string& address)
 
 #endif
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "shoutvst/StreamError.h"
+#include "crkwshout/StreamError.h"
 
 #include <cstdint>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// What the broadcast is doing.
 enum class StreamState { Stopped, Connecting, Live, Stopping };
@@ -19,4 +19,4 @@ struct StreamStatus {
     bool operator==(const StreamStatus&) const = default;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

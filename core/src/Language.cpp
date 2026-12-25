@@ -1,4 +1,4 @@
-#include "shoutvst/Language.h"
+#include "crkwshout/Language.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -6,7 +6,7 @@
 #include <cstdlib>
 #endif
 
-namespace shoutvst {
+namespace crkwshout {
 
 Language languageFor(std::string_view name)
 {
@@ -28,4 +28,4 @@ Language systemLanguage()
 #endif
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

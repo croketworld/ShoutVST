@@ -1,9 +1,9 @@
-#include "shoutvst/AudioRing.h"
+#include "crkwshout/AudioRing.h"
 
 #include <algorithm>
 #include <bit>
 
-namespace shoutvst {
+namespace crkwshout {
 
 AudioRing::AudioRing(std::size_t frames)
     : samples_(std::bit_ceil(std::max<std::size_t>(frames, 1)) * 2)
@@ -46,4 +46,4 @@ void AudioRing::clear() noexcept
     read_.store(written_.load(std::memory_order_acquire), std::memory_order_release);
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

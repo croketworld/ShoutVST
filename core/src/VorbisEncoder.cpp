@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <random>
 
-namespace shoutvst {
+namespace crkwshout {
 namespace {
 
 // libvorbis reserves memory for each piece, so long ones are divided.
@@ -78,7 +78,7 @@ bool VorbisEncoder::start(int inputRate, std::vector<std::uint8_t>& output)
         state_.reset();
         return false;
     }
-    state_->tag("ENCODER", "ShoutVST");
+    state_->tag("ENCODER", "CrkwShout");
     state_->tag("ARTIST", artist_);
     state_->tag("TITLE", title_);
     vorbis_analysis_init(&state_->dsp, &state_->info);
@@ -155,4 +155,4 @@ void VorbisEncoder::writeBlocks(std::vector<std::uint8_t>& output)
     while (ogg_stream_pageout(&state_->stream, &page) != 0) appendPage(page, output);
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

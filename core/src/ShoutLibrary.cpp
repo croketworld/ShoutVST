@@ -4,7 +4,7 @@
 
 #include <mutex>
 
-namespace shoutvst {
+namespace crkwshout {
 namespace {
 
 std::mutex usersMutex;
@@ -24,4 +24,4 @@ ShoutLibrary::~ShoutLibrary()
     if (--users == 0) shout_shutdown();
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

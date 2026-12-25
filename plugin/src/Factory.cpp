@@ -6,12 +6,12 @@
 
 using namespace Steinberg;
 
-BEGIN_FACTORY_DEF("CroketWorld", shoutvst::plugin::sourceCodeUrl, "")
+BEGIN_FACTORY_DEF("CroketWorld", crkwshout::plugin::sourceCodeUrl, "")
 
-DEF_CLASS2(INLINE_UID_FROM_FUID(shoutvst::plugin::processorId), PClassInfo::kManyInstances, kVstAudioEffectClass, "ShoutVST",
-    Vst::kDistributable, "Fx|Tools", SHOUTVST_VERSION, kVstVersionString, shoutvst::plugin::Processor::create)
+DEF_CLASS2(INLINE_UID_FROM_FUID(crkwshout::plugin::processorId), PClassInfo::kManyInstances, kVstAudioEffectClass, "CrkwShout",
+    Vst::kDistributable, "Fx|Tools", CRKWSHOUT_VERSION, kVstVersionString, crkwshout::plugin::Processor::create)
 
-DEF_CLASS2(INLINE_UID_FROM_FUID(shoutvst::plugin::controllerId), PClassInfo::kManyInstances, kVstComponentControllerClass,
-    "ShoutVST Controller", 0, "", SHOUTVST_VERSION, kVstVersionString, shoutvst::plugin::Controller::create)
+DEF_CLASS2(INLINE_UID_FROM_FUID(crkwshout::plugin::controllerId), PClassInfo::kManyInstances, kVstComponentControllerClass,
+    "CrkwShout Controller", 0, "", CRKWSHOUT_VERSION, kVstVersionString, crkwshout::plugin::Controller::create)
 
 END_FACTORY

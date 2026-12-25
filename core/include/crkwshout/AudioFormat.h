@@ -1,8 +1,8 @@
 #pragma once
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Audio format sent to the server.
 enum class AudioFormat { Mp3, OggVorbis };
 
-} // namespace shoutvst
+} // namespace crkwshout

@@ -1,15 +1,15 @@
-#include "shoutvst/Streamer.h"
+#include "crkwshout/Streamer.h"
 
-#include "shoutvst/EncoderFactory.h"
-#include "shoutvst/SettingsValidator.h"
-#include "shoutvst/ShoutConnection.h"
+#include "crkwshout/EncoderFactory.h"
+#include "crkwshout/SettingsValidator.h"
+#include "crkwshout/ShoutConnection.h"
 
 #include <algorithm>
 #include <cmath>
 #include <exception>
 #include <utility>
 
-namespace shoutvst {
+namespace crkwshout {
 namespace {
 
 using Clock = std::chrono::steady_clock;
@@ -217,4 +217,4 @@ void Streamer::sendTheEnd(IConnection& connection, IEncoder& encoder)
     while (connection.flush() > 0 && Clock::now() < limit) std::this_thread::sleep_for(times_.pause);
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

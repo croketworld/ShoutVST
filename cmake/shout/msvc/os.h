@@ -1,6 +1,6 @@
 /* Stands in for libshout's os.h with the types that Visual Studio lacks. */
-#ifndef SHOUTVST_SHOUT_OS_H
-#define SHOUTVST_SHOUT_OS_H
+#ifndef CRKWSHOUT_SHOUT_OS_H
+#define CRKWSHOUT_SHOUT_OS_H
 
 #include <stdint.h>
 

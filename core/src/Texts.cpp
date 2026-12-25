@@ -1,8 +1,8 @@
-#include "shoutvst/Texts.h"
+#include "crkwshout/Texts.h"
 
 #include <array>
 
-namespace shoutvst {
+namespace crkwshout {
 namespace {
 
 struct Pair {
@@ -38,7 +38,7 @@ constexpr std::array<Pair, static_cast<std::size_t>(TextId::Count)> texts{{
     {"Informar de un problema", "Report a problem"},
     {"Cerrar", "Close"},
     {"Versión", "Version"},
-    {"Idea original: Gargaj. Versión en la que se basa: Iunusov.", "Original idea: Gargaj. Based on the version by Iunusov."},
+    {"Basado en ShoutVST, de Iunusov. Idea original: Gargaj.", "Based on ShoutVST, by Iunusov. Original idea: Gargaj."},
     {"La contraseña no se guarda en el proyecto.", "The password is not saved in the project."},
     {"Sin conectar", "Not connected"},
     {"Conectando…", "Connecting…"},
@@ -105,4 +105,4 @@ std::string describe(const StreamStatus& status, Language language)
     return line;
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

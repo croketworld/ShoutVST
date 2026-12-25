@@ -1,9 +1,9 @@
-#include "shoutvst/EncoderFactory.h"
+#include "crkwshout/EncoderFactory.h"
 
 #include "Mp3Encoder.h"
 #include "VorbisEncoder.h"
 
-namespace shoutvst {
+namespace crkwshout {
 
 std::unique_ptr<IEncoder> createEncoder(const Settings& settings)
 {
@@ -11,4 +11,4 @@ std::unique_ptr<IEncoder> createEncoder(const Settings& settings)
     return std::make_unique<Mp3Encoder>(settings);
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

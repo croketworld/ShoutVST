@@ -5,7 +5,7 @@
 #include <span>
 #include <vector>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Stereo queue between the audio thread and the broadcasting thread.
 /// One thread writes and another reads. Neither waits, locks nor asks for memory.
@@ -33,4 +33,4 @@ private:
     std::atomic<std::size_t> read_{0};
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

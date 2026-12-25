@@ -1,15 +1,15 @@
 #pragma once
 
-#include "shoutvst/ConnectionState.h"
-#include "shoutvst/Settings.h"
-#include "shoutvst/StreamError.h"
+#include "crkwshout/ConnectionState.h"
+#include "crkwshout/Settings.h"
+#include "crkwshout/StreamError.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <span>
 #include <string>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// A connection with a streaming server. It is used from one thread only.
 class IConnection {
@@ -38,4 +38,4 @@ public:
     virtual void close() = 0;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

@@ -1,13 +1,13 @@
 #pragma once
 
-#include "shoutvst/IEncoder.h"
-#include "shoutvst/Resampler.h"
-#include "shoutvst/Settings.h"
+#include "crkwshout/IEncoder.h"
+#include "crkwshout/Resampler.h"
+#include "crkwshout/Settings.h"
 
 #include <memory>
 #include <optional>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Ogg Vorbis at the chosen sample rate. The artist and the title travel
 /// inside the audio, as this format expects.
@@ -35,4 +35,4 @@ private:
     std::unique_ptr<State> state_;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

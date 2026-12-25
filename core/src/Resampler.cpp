@@ -1,11 +1,11 @@
-#include "shoutvst/Resampler.h"
+#include "crkwshout/Resampler.h"
 
 #include <algorithm>
 #include <cmath>
 #include <numbers>
 #include <numeric>
 
-namespace shoutvst {
+namespace crkwshout {
 namespace {
 
 constexpr double baseHalfWidth = 32.0;
@@ -93,4 +93,4 @@ void Resampler::produce(std::vector<float>& output)
     waiting_.erase(waiting_.begin(), waiting_.begin() + static_cast<std::ptrdiff_t>(first * 2));
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

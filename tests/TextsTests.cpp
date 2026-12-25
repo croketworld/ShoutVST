@@ -1,10 +1,10 @@
-#include "shoutvst/Texts.h"
+#include "crkwshout/Texts.h"
 
 #include <doctest/doctest.h>
 
 #include <string>
 
-using namespace shoutvst;
+using namespace crkwshout;
 
 TEST_CASE("Every text exists in both languages")
 {

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "shoutvst/Settings.h"
+#include "crkwshout/Settings.h"
 
 #include <optional>
 #include <string>
 #include <string_view>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Turns the settings into the text kept inside the audio project.
 /// The password is never written.
@@ -16,4 +16,4 @@ std::string encodeSettings(const Settings& settings);
 /// newer version can add more. Returns nothing if the text is not ours.
 std::optional<Settings> decodeSettings(std::string_view text);
 
-} // namespace shoutvst
+} // namespace crkwshout

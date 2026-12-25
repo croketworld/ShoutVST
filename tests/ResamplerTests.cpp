@@ -1,13 +1,13 @@
 #include "Signals.h"
-#include "shoutvst/Resampler.h"
+#include "crkwshout/Resampler.h"
 
 #include <doctest/doctest.h>
 
 #include <algorithm>
 #include <cmath>
 
-using shoutvst::Resampler;
-using namespace shoutvst::test;
+using crkwshout::Resampler;
+using namespace crkwshout::test;
 
 namespace {
 

@@ -7,7 +7,7 @@
 #include <thread>
 #include <vector>
 
-namespace shoutvst::test {
+namespace crkwshout::test {
 
 /// How the simulated server behaves.
 enum class ServerKind { Icecast, Icecast1, Shoutcast, Silent, DropsAfterLogin, SilentAboutTitles, CutsItsAnswers };
@@ -59,4 +59,4 @@ private:
     std::thread thread_;
 };
 
-} // namespace shoutvst::test
+} // namespace crkwshout::test

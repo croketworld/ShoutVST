@@ -1,13 +1,13 @@
 #include "FakeServer.h"
-#include "shoutvst/ShoutConnection.h"
+#include "crkwshout/ShoutConnection.h"
 
 #include <doctest/doctest.h>
 
 #include <chrono>
 #include <thread>
 
-using namespace shoutvst;
-using namespace shoutvst::test;
+using namespace crkwshout;
+using namespace crkwshout::test;
 
 namespace {
 

@@ -1,14 +1,14 @@
 #pragma once
 
-#include "shoutvst/Settings.h"
-#include "shoutvst/StreamStatus.h"
+#include "crkwshout/Settings.h"
+#include "crkwshout/StreamStatus.h"
 
 #include <pluginterfaces/vst/ivstmessage.h>
 
 #include <optional>
 #include <string>
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 
 /// What the window and the audio side of the plug-in say to each other.
 namespace message {
@@ -41,4 +41,4 @@ void writeStatus(Steinberg::Vst::IMessage& message, const StreamStatus& status);
 /// Takes the state of the broadcast from a message. Returns nothing if it is not valid.
 std::optional<StreamStatus> readStatus(Steinberg::Vst::IMessage& message);
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

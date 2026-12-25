@@ -2,7 +2,7 @@
 
 #include <array>
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 namespace {
 
 constexpr std::size_t biggestState = 1 << 20;
@@ -37,4 +37,4 @@ bool writeAll(Steinberg::IBStream& stream, const std::string& text)
     return true;
 }
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

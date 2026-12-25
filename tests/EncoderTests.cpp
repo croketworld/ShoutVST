@@ -1,6 +1,6 @@
 #include "Signals.h"
-#include "shoutvst/EncoderFactory.h"
-#include "shoutvst/SettingsValidator.h"
+#include "crkwshout/EncoderFactory.h"
+#include "crkwshout/SettingsValidator.h"
 
 #include <doctest/doctest.h>
 #include <ogg/ogg.h>
@@ -9,8 +9,8 @@
 #include <cstring>
 #include <string>
 
-using namespace shoutvst;
-using namespace shoutvst::test;
+using namespace crkwshout;
+using namespace crkwshout::test;
 
 namespace {
 
@@ -192,7 +192,7 @@ TEST_CASE("Ogg is broadcast at the chosen sample rate, with its length, its end 
     CHECK(reader.summary().ends == 1);
     CHECK(reader.summary().sampleRate == 44100);
     CHECK(reader.summary().frames == doctest::Approx(44100).epsilon(0.0001));
-    CHECK(reader.summary().comments == "ENCODER=ShoutVST|ARTIST=Peña|TITLE=Verbena|");
+    CHECK(reader.summary().comments == "ENCODER=CrkwShout|ARTIST=Peña|TITLE=Verbena|");
 }
 
 TEST_CASE("The opening of an Ogg broadcast is sent at once")

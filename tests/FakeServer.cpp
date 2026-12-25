@@ -14,7 +14,7 @@
 #include <unistd.h>
 #endif
 
-namespace shoutvst::test {
+namespace crkwshout::test {
 namespace {
 
 #ifdef _WIN32
@@ -195,4 +195,4 @@ void FakeServer::receiveAudio(Socket client, const std::string& request, const s
     ended_.store(true);
 }
 
-} // namespace shoutvst::test
+} // namespace crkwshout::test

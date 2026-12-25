@@ -1,7 +1,7 @@
 #include "Editor.h"
 
 #include "PluginIds.h"
-#include "shoutvst/SettingsValidator.h"
+#include "crkwshout/SettingsValidator.h"
 
 #include <vstgui/lib/cframe.h>
 #include <vstgui/lib/cgradient.h>
@@ -13,7 +13,7 @@
 
 using namespace VSTGUI;
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 namespace {
 
 constexpr CCoord windowWidth = 700;
@@ -111,10 +111,10 @@ int32_t indexOf(const Container& values, const Value& wanted)
 
 } // namespace
 
-Editor::Editor(Controller& controller)
+Editor::Editor(Controller& controller, Language language)
     : VSTGUIEditor(&controller)
     , controller_(controller)
-    , language_(systemLanguage())
+    , language_(language)
 {
     Steinberg::ViewRect size(0, 0, static_cast<Steinberg::int32>(windowWidth), static_cast<Steinberg::int32>(windowHeight));
     setRect(size);
@@ -218,7 +218,7 @@ void Editor::buildNowPlaying()
 
 void Editor::buildFooter()
 {
-    frame->addView(makeLabel(box(leftPanel, 10, 300, 32), "ShoutVST", 20, textColour, kBoldFace));
+    frame->addView(makeLabel(box(leftPanel, 10, 300, 32), "CrkwShout", 20, textColour, kBoldFace));
     addButton(*frame, box(windowWidth - 136, 12, 120, 28), TextId::About, plainColour, [this] { showAbout(); });
     statusLine_ = makeParagraph(box(leftPanel, 460, 420, 48), textColour);
     statusLine_->setVerticalCentered(true);
@@ -387,8 +387,8 @@ void Editor::showAbout()
     if (about_) return;
     auto* page = new CViewContainer(box(0, 0, windowWidth, windowHeight));
     page->setBackgroundColor(windowColour);
-    page->addView(makeLabel(box(150, 130, 400, 40), "ShoutVST", 28, textColour, kBoldFace));
-    page->addView(makeLabel(box(150, 176, 400, 24), std::string(text(TextId::Version, language_)) + " " SHOUTVST_VERSION " · CroketWorld", 13, textColour));
+    page->addView(makeLabel(box(150, 130, 400, 40), "CrkwShout", 28, textColour, kBoldFace));
+    page->addView(makeLabel(box(150, 176, 400, 24), std::string(text(TextId::Version, language_)) + " " CRKWSHOUT_VERSION " · CroketWorld", 13, textColour));
     auto* credits = makeParagraph(box(150, 206, 400, 44), quietColour);
     credits->setText(text(TextId::Credits, language_));
     page->addView(credits);
@@ -408,4 +408,4 @@ void Editor::hideAbout()
     about_.reset();
 }
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

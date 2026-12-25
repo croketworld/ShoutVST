@@ -1,10 +1,10 @@
 #include "Messages.h"
 
-#include "shoutvst/SettingsCodec.h"
+#include "crkwshout/SettingsCodec.h"
 
 #include <cstring>
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 namespace {
 
 using Steinberg::Vst::IMessage;
@@ -94,4 +94,4 @@ std::optional<StreamStatus> readStatus(IMessage& message)
     return StreamStatus{static_cast<StreamState>(*state), static_cast<StreamError>(*error), static_cast<std::uint64_t>(*lost), *rejected == 1};
 }
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

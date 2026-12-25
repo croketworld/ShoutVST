@@ -1,6 +1,6 @@
 #pragma once
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Keeps libshout ready while at least one connection uses it. Several copies
 /// of the plug-in share the library, and closing one must not cut the others.
@@ -12,4 +12,4 @@ public:
     ShoutLibrary& operator=(const ShoutLibrary&) = delete;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

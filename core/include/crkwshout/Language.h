@@ -2,7 +2,7 @@
 
 #include <string_view>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Languages of the window.
 enum class Language { Spanish, English };
@@ -14,4 +14,4 @@ Language languageFor(std::string_view name);
 /// Returns the language of the system.
 Language systemLanguage();
 
-} // namespace shoutvst
+} // namespace crkwshout

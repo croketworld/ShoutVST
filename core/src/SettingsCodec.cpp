@@ -1,14 +1,14 @@
-#include "shoutvst/SettingsCodec.h"
+#include "crkwshout/SettingsCodec.h"
 
-#include "shoutvst/SettingsValidator.h"
+#include "crkwshout/SettingsValidator.h"
 
 #include <array>
 #include <utility>
 
-namespace shoutvst {
+namespace crkwshout {
 namespace {
 
-constexpr std::string_view header = "ShoutVST settings 1";
+constexpr std::string_view header = "CrkwShout settings 1";
 
 using TextField = std::pair<std::string_view, std::string Settings::*>;
 using NumberField = std::pair<std::string_view, int Settings::*>;
@@ -143,4 +143,4 @@ std::optional<Settings> decodeSettings(std::string_view text)
     return settings;
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

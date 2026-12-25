@@ -1,7 +1,7 @@
 /* LAME configuration for Linux: the encoder with the vector routines the
    processor offers, chosen by LAME when it runs. */
-#ifndef SHOUTVST_LAME_CONFIG_H
-#define SHOUTVST_LAME_CONFIG_H
+#ifndef CRKWSHOUT_LAME_CONFIG_H
+#define CRKWSHOUT_LAME_CONFIG_H
 
 #define STDC_HEADERS 1
 #define HAVE_ERRNO_H 1

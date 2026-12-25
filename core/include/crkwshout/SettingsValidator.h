@@ -1,12 +1,12 @@
 #pragma once
 
-#include "shoutvst/Settings.h"
-#include "shoutvst/StreamError.h"
+#include "crkwshout/Settings.h"
+#include "crkwshout/StreamError.h"
 
 #include <span>
 #include <string_view>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Returns the first thing that prevents going live with these settings, or None.
 StreamError validate(const Settings& settings);
@@ -28,4 +28,4 @@ int parseNumber(std::string_view text);
 /// characters would let one field write into the request sent to the server.
 std::string singleLine(std::string_view text);
 
-} // namespace shoutvst
+} // namespace crkwshout

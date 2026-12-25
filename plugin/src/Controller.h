@@ -1,14 +1,14 @@
 #pragma once
 
-#include "shoutvst/Settings.h"
-#include "shoutvst/StreamStatus.h"
+#include "crkwshout/Settings.h"
+#include "crkwshout/StreamStatus.h"
 
 #include <public.sdk/source/vst/vsteditcontroller.h>
 
 #include <functional>
 #include <string>
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 
 /// The window side: keeps what the user writes and passes it on to the audio side.
 class Controller final : public Steinberg::Vst::EditController {
@@ -57,4 +57,4 @@ private:
     int loads_ = 0;
 };
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

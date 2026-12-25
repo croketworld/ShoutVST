@@ -1,7 +1,7 @@
-/* libshout configuration for ShoutVST: no TLS and no thread library.
+/* libshout configuration for CrkwShout: no TLS and no thread library.
    Without HAVE_STRCASESTR it opens a connection for each request, as on Windows. */
-#ifndef SHOUTVST_SHOUT_CONFIG_H
-#define SHOUTVST_SHOUT_CONFIG_H
+#ifndef CRKWSHOUT_SHOUT_CONFIG_H
+#define CRKWSHOUT_SHOUT_CONFIG_H
 
 #define LIBSHOUT_MAJOR 2
 #define LIBSHOUT_MINOR 4

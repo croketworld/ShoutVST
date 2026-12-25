@@ -1,14 +1,12 @@
-#include "Controller.h"
 #include "FakeServer.h"
 #include "Messages.h"
-#include "Processor.h"
+#include "PluginPair.h"
 #include "StateStream.h"
 
 #include <doctest/doctest.h>
 #include <pluginterfaces/gui/iplugview.h>
 #include <pluginterfaces/gui/iplugviewcontentscalesupport.h>
 #include <public.sdk/source/common/memorystream.h>
-#include <public.sdk/source/vst/hosting/hostclasses.h>
 
 #include <array>
 #include <chrono>
@@ -17,66 +15,15 @@
 #include <thread>
 #include <vector>
 
-using namespace shoutvst;
-using namespace shoutvst::plugin;
-using namespace shoutvst::test;
+using namespace crkwshout;
+using namespace crkwshout::plugin;
+using namespace crkwshout::test;
 using namespace Steinberg;
 using namespace std::chrono_literals;
-
-#ifdef _WIN32
-/// The SDK expects it from the library that the audio program loads. The tests are not one.
-void* moduleHandle = nullptr;
-#endif
 
 namespace {
 
 constexpr int32 blockFrames = 512;
-
-/// Both sides of the plug-in, joined as an audio program does.
-class Plugin {
-public:
-    Plugin()
-    {
-        REQUIRE(processor->initialize(host) == kResultOk);
-        REQUIRE(controller->initialize(host) == kResultOk);
-        REQUIRE(processor->connect(controller) == kResultOk);
-        REQUIRE(controller->connect(static_cast<Vst::IConnectionPoint*>(processor)) == kResultOk);
-    }
-
-    ~Plugin()
-    {
-        controller->disconnect(static_cast<Vst::IConnectionPoint*>(processor));
-        processor->disconnect(controller);
-        controller->terminate();
-        processor->terminate();
-    }
-
-    /// What the audio program would keep in the project.
-    std::string project()
-    {
-        MemoryStream stream;
-        REQUIRE(processor->getState(&stream) == kResultOk);
-        return {stream.getData(), static_cast<std::size_t>(stream.getSize())};
-    }
-
-    StreamStatus status()
-    {
-        controller->refreshStatus();
-        return controller->status();
-    }
-
-    bool reaches(StreamState state)
-    {
-        for (const auto end = std::chrono::steady_clock::now() + 10s; std::chrono::steady_clock::now() < end; std::this_thread::sleep_for(5ms)) {
-            if (status().state == state) return true;
-        }
-        return false;
-    }
-
-    IPtr<Vst::HostApplication> host = owned(new Vst::HostApplication);
-    IPtr<Processor> processor = owned(new Processor);
-    IPtr<Controller> controller = owned(new Controller);
-};
 
 /// One stereo block, with the pointers that the plug-in expects.
 struct Block {
@@ -118,7 +65,7 @@ Settings settingsFor(const FakeServer& server)
 
 TEST_CASE("The sound goes through untouched")
 {
-    Plugin plugin;
+    PluginPair plugin;
     Block block;
     SUBCASE("with other buffers")
     {
@@ -142,7 +89,7 @@ TEST_CASE("The sound goes through untouched")
 
 TEST_CASE("A block without sound does no harm")
 {
-    Plugin plugin;
+    PluginPair plugin;
     Block block;
     SUBCASE("no input")
     {
@@ -165,7 +112,7 @@ TEST_CASE("A block without sound does no harm")
 
 TEST_CASE("Only stereo is accepted")
 {
-    Plugin plugin;
+    PluginPair plugin;
     auto stereo = Vst::SpeakerArr::kStereo;
     auto mono = Vst::SpeakerArr::kMono;
     CHECK(plugin.processor->setBusArrangements(&stereo, 1, &stereo, 1) == kResultTrue);
@@ -175,7 +122,7 @@ TEST_CASE("Only stereo is accepted")
 
 TEST_CASE("What the user writes is kept in the project, but not the password")
 {
-    Plugin plugin;
+    PluginPair plugin;
     auto settings = plugin.controller->settings();
     settings.host = "radio.example";
     settings.name = "Emisión de Ñu";
@@ -186,7 +133,7 @@ TEST_CASE("What the user writes is kept in the project, but not the password")
     CHECK(project.find("radio.example") != std::string::npos);
     CHECK(project.find("muy-secreta") == std::string::npos);
 
-    Plugin other;
+    PluginPair other;
     MemoryStream stream(const_cast<char*>(project.data()), static_cast<TSize>(project.size()));
     CHECK(other.processor->setState(&stream) == kResultOk);
     stream.seek(0, IBStream::kIBSeekSet, nullptr);
@@ -199,7 +146,7 @@ TEST_CASE("What the user writes is kept in the project, but not the password")
 
 TEST_CASE("A state that is not ours changes nothing")
 {
-    Plugin plugin;
+    PluginPair plugin;
     const auto before = plugin.project();
     std::string text = "otra cosa";
     MemoryStream stream(text.data(), static_cast<TSize>(text.size()));
@@ -213,7 +160,7 @@ TEST_CASE("A state that is not ours changes nothing")
 
 TEST_CASE("The password written only stays for the same account")
 {
-    Plugin plugin;
+    PluginPair plugin;
     auto settings = plugin.controller->settings();
     settings.password = "secreta";
     plugin.controller->change(settings);
@@ -222,7 +169,7 @@ TEST_CASE("The password written only stays for the same account")
     CHECK(plugin.controller->setComponentState(&same) == kResultOk);
     CHECK(plugin.controller->settings().password == "secreta");
 
-    Plugin other;
+    PluginPair other;
     settings.host = "otro.example";
     other.controller->change(settings);
     project = other.project();
@@ -234,7 +181,7 @@ TEST_CASE("The password written only stays for the same account")
 TEST_CASE("It goes live from the window")
 {
     const FakeServer server(ServerKind::Icecast);
-    Plugin plugin;
+    PluginPair plugin;
     plugin.controller->change(settingsFor(server));
     plugin.controller->goLive();
     REQUIRE(plugin.reaches(StreamState::Live));
@@ -254,7 +201,7 @@ TEST_CASE("It goes live from the window")
 
 TEST_CASE("The window knows why it cannot go live")
 {
-    Plugin plugin;
+    PluginPair plugin;
     SUBCASE("without password")
     {
         plugin.controller->goLive();
@@ -276,7 +223,7 @@ TEST_CASE("Closing the project during a broadcast ends it")
 {
     const FakeServer server(ServerKind::Icecast);
     {
-        Plugin plugin;
+        PluginPair plugin;
         plugin.controller->change(settingsFor(server));
         plugin.controller->goLive();
         REQUIRE(plugin.reaches(StreamState::Live));
@@ -287,7 +234,7 @@ TEST_CASE("Closing the project during a broadcast ends it")
 
 TEST_CASE("A state of the broadcast that is not valid is not shown")
 {
-    Plugin plugin;
+    PluginPair plugin;
     const auto message = owned(plugin.processor->allocateMessage());
     REQUIRE(message);
     message->setMessageID(message::status);
@@ -299,7 +246,7 @@ TEST_CASE("A state of the broadcast that is not valid is not shown")
 
 TEST_CASE("The window has its size before it opens")
 {
-    Plugin plugin;
+    PluginPair plugin;
     CHECK(plugin.controller->createView("otra") == nullptr);
     const auto view = owned(plugin.controller->createView(Vst::ViewType::kEditor));
     REQUIRE(view);

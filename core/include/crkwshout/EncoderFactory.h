@@ -1,13 +1,13 @@
 #pragma once
 
-#include "shoutvst/IEncoder.h"
-#include "shoutvst/Settings.h"
+#include "crkwshout/IEncoder.h"
+#include "crkwshout/Settings.h"
 
 #include <memory>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Creates the encoder for the format, bitrate and sample rate of the settings.
 std::unique_ptr<IEncoder> createEncoder(const Settings& settings);
 
-} // namespace shoutvst
+} // namespace crkwshout

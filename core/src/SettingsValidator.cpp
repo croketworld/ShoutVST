@@ -1,11 +1,11 @@
-#include "shoutvst/SettingsValidator.h"
+#include "crkwshout/SettingsValidator.h"
 
 #include <algorithm>
 #include <array>
 #include <charconv>
 #include <cstdlib>
 
-namespace shoutvst {
+namespace crkwshout {
 namespace {
 
 constexpr std::array sampleRates{8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000};
@@ -118,4 +118,4 @@ std::string singleLine(std::string_view text)
     return line.substr(first, line.find_last_not_of(' ') - first + 1);
 }
 
-} // namespace shoutvst
+} // namespace crkwshout

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Controller.h"
-#include "shoutvst/Language.h"
-#include "shoutvst/Texts.h"
+#include "crkwshout/Language.h"
+#include "crkwshout/Texts.h"
 
 #include <pluginterfaces/gui/iplugviewcontentscalesupport.h>
 #include <public.sdk/source/vst/vstguieditor.h>
@@ -18,12 +18,12 @@
 #include <utility>
 #include <vector>
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 
 /// The window of the plug-in.
 class Editor final : public Steinberg::Vst::VSTGUIEditor, public VSTGUI::IControlListener, public Steinberg::IPlugViewContentScaleSupport {
 public:
-    explicit Editor(Controller& controller);
+    explicit Editor(Controller& controller, Language language = systemLanguage());
 
     bool PLUGIN_API open(void* parent, const VSTGUI::PlatformType& platformType) override;
     void PLUGIN_API close() override;
@@ -92,4 +92,4 @@ private:
     VSTGUI::CMultiLineTextLabel* statusLine_ = nullptr;
 };
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

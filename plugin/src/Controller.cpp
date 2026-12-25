@@ -4,14 +4,14 @@
 #include "Messages.h"
 #include "OpenPage.h"
 #include "StateStream.h"
-#include "shoutvst/SettingsCodec.h"
+#include "crkwshout/SettingsCodec.h"
 
 #include <cstring>
 #include <utility>
 
 using namespace Steinberg;
 
-namespace shoutvst::plugin {
+namespace crkwshout::plugin {
 namespace {
 
 bool isSameAccount(const Settings& one, const Settings& other)
@@ -99,4 +99,4 @@ void Controller::send(const char* kind, const Fill& fill)
     sendMessage(message);
 }
 
-} // namespace shoutvst::plugin
+} // namespace crkwshout::plugin

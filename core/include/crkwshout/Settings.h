@@ -1,11 +1,11 @@
 #pragma once
 
-#include "shoutvst/AudioFormat.h"
-#include "shoutvst/Protocol.h"
+#include "crkwshout/AudioFormat.h"
+#include "crkwshout/Protocol.h"
 
 #include <string>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Everything the user can fill in before going live. Texts are UTF-8.
 struct Settings {
@@ -20,7 +20,7 @@ struct Settings {
     int bitrate = 96;
     int sampleRate = 44100;
 
-    std::string name = "ShoutVST Stream";
+    std::string name = "CrkwShout Stream";
     std::string url = "https://github.com/croketworld/ShoutVST";
     std::string genre;
     std::string artist;
@@ -30,4 +30,4 @@ struct Settings {
     bool operator==(const Settings&) const = default;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

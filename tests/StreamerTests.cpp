@@ -1,7 +1,7 @@
 #include "FakeServer.h"
 #include "Signals.h"
-#include "shoutvst/ShoutConnection.h"
-#include "shoutvst/Streamer.h"
+#include "crkwshout/ShoutConnection.h"
+#include "crkwshout/Streamer.h"
 
 #include <doctest/doctest.h>
 
@@ -11,8 +11,8 @@
 #include <string>
 #include <thread>
 
-using namespace shoutvst;
-using namespace shoutvst::test;
+using namespace crkwshout;
+using namespace crkwshout::test;
 using namespace std::chrono_literals;
 
 namespace {

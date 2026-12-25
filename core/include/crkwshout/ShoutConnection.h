@@ -1,10 +1,10 @@
 #pragma once
 
-#include "shoutvst/IConnection.h"
+#include "crkwshout/IConnection.h"
 
 #include <memory>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Connection made with libshout: Icecast, Icecast 1.x, SHOUTcast and RoarAudio.
 class ShoutConnection final : public IConnection {
@@ -29,4 +29,4 @@ private:
     StreamError error_ = StreamError::None;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

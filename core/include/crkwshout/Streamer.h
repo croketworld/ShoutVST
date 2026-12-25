@@ -1,11 +1,11 @@
 #pragma once
 
-#include "shoutvst/AudioRing.h"
-#include "shoutvst/IConnection.h"
-#include "shoutvst/IEncoder.h"
-#include "shoutvst/Settings.h"
-#include "shoutvst/StreamStatus.h"
-#include "shoutvst/StreamerTimes.h"
+#include "crkwshout/AudioRing.h"
+#include "crkwshout/IConnection.h"
+#include "crkwshout/IEncoder.h"
+#include "crkwshout/Settings.h"
+#include "crkwshout/StreamStatus.h"
+#include "crkwshout/StreamerTimes.h"
 
 #include <atomic>
 #include <functional>
@@ -16,7 +16,7 @@
 #include <thread>
 #include <vector>
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// Broadcasts the audio it receives. The audio thread only leaves its audio in
 /// a queue; one thread of its own connects, encodes and sends.
@@ -84,4 +84,4 @@ private:
     std::thread thread_;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

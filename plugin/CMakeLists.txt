@@ -9,42 +9,55 @@ set(VSTGUI_UISCRIPTING OFF CACHE BOOL "" FORCE)
 add_subdirectory(${vst3sdk_SOURCE_DIR} ${vst3sdk_BINARY_DIR} EXCLUDE_FROM_ALL)
 smtg_enable_vst3_sdk()
 
-add_library(shoutvst_plugin_code STATIC
+add_library(crkwshout_plugin_code STATIC
   src/Controller.cpp
   src/Editor.cpp
   src/Messages.cpp
   src/OpenPage.cpp
   src/Processor.cpp
   src/StateStream.cpp)
-target_include_directories(shoutvst_plugin_code PUBLIC src)
-target_compile_definitions(shoutvst_plugin_code PUBLIC SHOUTVST_VERSION="${PROJECT_VERSION}")
-target_link_libraries(shoutvst_plugin_code PUBLIC shoutvst_core sdk vstgui_support)
-shoutvst_own_code(shoutvst_plugin_code)
-shoutvst_quiet_sdk_headers(shoutvst_plugin_code)
+target_include_directories(crkwshout_plugin_code PUBLIC src)
+target_compile_definitions(crkwshout_plugin_code PUBLIC CRKWSHOUT_VERSION="${PROJECT_VERSION}")
+target_link_libraries(crkwshout_plugin_code PUBLIC crkwshout_core sdk vstgui_support)
+crkwshout_own_code(crkwshout_plugin_code)
+crkwshout_quiet_sdk_headers(crkwshout_plugin_code)
 
-smtg_add_vst3plugin(shoutvst PACKAGE_NAME ShoutVST SOURCES_LIST src/Factory.cpp)
-target_link_libraries(shoutvst PRIVATE shoutvst_plugin_code)
-shoutvst_quiet_sdk_headers(shoutvst)
-if(SHOUTVST_TESTS)
-  add_library(shoutvst_sdk_stream STATIC ${vst3sdk_SOURCE_DIR}/public.sdk/source/common/memorystream.cpp)
-  target_link_libraries(shoutvst_sdk_stream PUBLIC sdk_common)
-  shoutvst_third_party(shoutvst_sdk_stream)
-  add_executable(shoutvst_plugin_tests
+smtg_add_vst3plugin(crkwshout PACKAGE_NAME CrkwShout SOURCES_LIST src/Factory.cpp)
+target_link_libraries(crkwshout PRIVATE crkwshout_plugin_code)
+crkwshout_quiet_sdk_headers(crkwshout)
+if(CRKWSHOUT_TESTS)
+  add_library(crkwshout_sdk_stream STATIC ${vst3sdk_SOURCE_DIR}/public.sdk/source/common/memorystream.cpp)
+  target_link_libraries(crkwshout_sdk_stream PUBLIC sdk_common)
+  crkwshout_third_party(crkwshout_sdk_stream)
+  add_executable(crkwshout_plugin_tests
     ../tests/main.cpp
     ../tests/FakeServer.cpp
+    ../tests/ModuleHandle.cpp
     ../tests/PluginTests.cpp)
-  target_include_directories(shoutvst_plugin_tests SYSTEM PRIVATE ${doctest_SOURCE_DIR})
-  target_link_libraries(shoutvst_plugin_tests PRIVATE shoutvst_plugin_code shoutvst_sdk_stream sdk_hosting)
+  target_include_directories(crkwshout_plugin_tests SYSTEM PRIVATE ${doctest_SOURCE_DIR})
+  target_link_libraries(crkwshout_plugin_tests PRIVATE crkwshout_plugin_code crkwshout_sdk_stream sdk_hosting)
   if(WIN32)
-    target_link_libraries(shoutvst_plugin_tests PRIVATE ws2_32)
+    target_link_libraries(crkwshout_plugin_tests PRIVATE ws2_32)
   endif()
-  shoutvst_own_code(shoutvst_plugin_tests)
-  shoutvst_quiet_sdk_headers(shoutvst_plugin_tests)
-  add_test(NAME shoutvst_plugin_tests COMMAND shoutvst_plugin_tests)
-  set_tests_properties(shoutvst_plugin_tests PROPERTIES TIMEOUT 120)
+  crkwshout_own_code(crkwshout_plugin_tests)
+  crkwshout_quiet_sdk_headers(crkwshout_plugin_tests)
+  add_test(NAME crkwshout_plugin_tests COMMAND crkwshout_plugin_tests)
+  set_tests_properties(crkwshout_plugin_tests PROPERTIES TIMEOUT 120)
+
+  if(WIN32)
+    # They open windows: they do nothing unless CRKWSHOUT_DISPOSABLE_WINDOWS is 1.
+    add_executable(crkwshout_window_tests
+      ../tests/FakeServer.cpp
+      ../tests/ModuleHandle.cpp
+      ../tests/WindowTests.cpp)
+    target_include_directories(crkwshout_window_tests SYSTEM PRIVATE ${doctest_SOURCE_DIR})
+    target_link_libraries(crkwshout_window_tests PRIVATE crkwshout_plugin_code crkwshout_sdk_stream sdk_hosting d2d1 d3d11 ws2_32)
+    crkwshout_own_code(crkwshout_window_tests)
+    crkwshout_quiet_sdk_headers(crkwshout_window_tests)
+  endif()
 
   # Steinberg's own checks, on the plug-in as the audio programs load it.
-  add_custom_target(shoutvst_checks ALL DEPENDS shoutvst validator)
-  add_test(NAME vst3_validator COMMAND validator $<TARGET_PROPERTY:shoutvst,SMTG_PLUGIN_PACKAGE_PATH>)
+  add_custom_target(crkwshout_checks ALL DEPENDS crkwshout validator)
+  add_test(NAME vst3_validator COMMAND validator $<TARGET_PROPERTY:crkwshout,SMTG_PLUGIN_PACKAGE_PATH>)
   set_tests_properties(vst3_validator PROPERTIES TIMEOUT 180)
 endif()

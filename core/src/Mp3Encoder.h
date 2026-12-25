@@ -1,13 +1,13 @@
 #pragma once
 
-#include "shoutvst/IEncoder.h"
-#include "shoutvst/Settings.h"
+#include "crkwshout/IEncoder.h"
+#include "crkwshout/Settings.h"
 
 #include <memory>
 
 struct lame_global_struct;
 
-namespace shoutvst {
+namespace crkwshout {
 
 /// MP3 with a constant bitrate, made by LAME.
 class Mp3Encoder final : public IEncoder {
@@ -29,4 +29,4 @@ private:
     std::unique_ptr<lame_global_struct, Closer> lame_;
 };
 
-} // namespace shoutvst
+} // namespace crkwshout

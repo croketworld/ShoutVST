@@ -1,4 +1,4 @@
-add_library(shoutvst_core STATIC
+add_library(crkwshout_core STATIC
   src/AudioRing.cpp
   src/EncoderFactory.cpp
   src/Language.cpp
@@ -12,10 +12,10 @@ add_library(shoutvst_core STATIC
   src/Texts.cpp
   src/VorbisEncoder.cpp)
 
-target_include_directories(shoutvst_core PUBLIC include)
-target_link_libraries(shoutvst_core PRIVATE shoutvst_lame shoutvst_vorbis shoutvst_shout)
+target_include_directories(crkwshout_core PUBLIC include)
+target_link_libraries(crkwshout_core PRIVATE crkwshout_lame crkwshout_vorbis crkwshout_shout)
 if(NOT WIN32)
   find_package(Threads REQUIRED)
-  target_link_libraries(shoutvst_core PUBLIC Threads::Threads)
+  target_link_libraries(crkwshout_core PUBLIC Threads::Threads)
 endif()
-shoutvst_own_code(shoutvst_core)
+crkwshout_own_code(crkwshout_core)
