@@ -268,7 +268,7 @@ TEST_CASE("A whole broadcast from the window")
         REQUIRE(Window::until([&] { return window.status() == text(TextId::Live, language); }));
         CHECK_FALSE(window.at<CTextEdit>(leftField, rowAt(52, 0))->getMouseEnabled());
         CHECK_FALSE(window.at<CTextButton>(504, 484)->getMouseEnabled());
-        window.type(rightField, 341, L"Canción de prueba");
+        window.type(rightField, 341, language == Language::Spanish ? L"Canción de prueba" : L"Test song");
         window.click(435, 382);
         CHECK(Window::until([&] { return server.titles().size() == 1; }));
         window.picture("directo" + suffix);
@@ -285,17 +285,19 @@ TEST_CASE("The page about the plug-in opens, links and closes")
     PluginPair plugin;
     std::vector<std::string> pages;
     plugin.controller->openPage = [&pages](const std::string& page) { pages.push_back(page); };
-    const Window window(*plugin.controller, Language::Spanish);
-    for (int turn = 0; turn < 2; ++turn) {
-        window.click(624, 26);
-        if (turn == 0) window.picture("acerca-es");
-        window.click(245, 287);
-        window.click(447, 287);
-        window.click(210, 337);
-        Window::pump(300);
-        CHECK(static_cast<bool>(window.at<CTextEdit>(leftField, rowAt(52, 0))));
+    for (const auto language : {Language::Spanish, Language::English}) {
+        const Window window(*plugin.controller, language);
+        for (int turn = 0; turn < 2; ++turn) {
+            window.click(624, 26);
+            if (turn == 0) window.picture(language == Language::Spanish ? "acerca-es" : "acerca-en");
+            window.click(245, 287);
+            window.click(447, 287);
+            window.click(210, 337);
+            Window::pump(300);
+            CHECK(static_cast<bool>(window.at<CTextEdit>(leftField, rowAt(52, 0))));
+        }
     }
-    REQUIRE(pages.size() == 4);
+    REQUIRE(pages.size() == 8);
     CHECK(pages[0] == "https://github.com/croketworld/ShoutVST");
     CHECK(pages[1] == "https://github.com/croketworld/ShoutVST/issues/new");
 }
