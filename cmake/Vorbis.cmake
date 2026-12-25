@@ -1,0 +1,27 @@
+# libogg and libvorbis as static libraries.
+if(NOT WIN32)
+  set(INCLUDE_INTTYPES_H 1)
+  set(INCLUDE_STDINT_H 1)
+  set(INCLUDE_SYS_TYPES_H 1)
+  set(SIZE16 int16_t)
+  set(USIZE16 uint16_t)
+  set(SIZE32 int32_t)
+  set(USIZE32 uint32_t)
+  set(SIZE64 int64_t)
+  set(USIZE64 uint64_t)
+  configure_file(${ogg_SOURCE_DIR}/include/ogg/config_types.h.in ${CMAKE_CURRENT_BINARY_DIR}/ogg-config/ogg/config_types.h @ONLY)
+endif()
+
+add_library(shoutvst_ogg STATIC ${ogg_SOURCE_DIR}/src/bitwise.c ${ogg_SOURCE_DIR}/src/framing.c)
+target_include_directories(shoutvst_ogg PUBLIC ${ogg_SOURCE_DIR}/include ${CMAKE_CURRENT_BINARY_DIR}/ogg-config)
+shoutvst_third_party(shoutvst_ogg)
+
+set(vorbis_sources)
+foreach(name IN ITEMS mdct smallft block envelope window lsp lpc analysis synthesis psy info floor1 floor0 res0
+    mapping0 registry codebook sharedbook lookup bitrate vorbisenc)
+  list(APPEND vorbis_sources ${vorbis_SOURCE_DIR}/lib/${name}.c)
+endforeach()
+add_library(shoutvst_vorbis STATIC ${vorbis_sources})
+target_include_directories(shoutvst_vorbis PUBLIC ${vorbis_SOURCE_DIR}/include PRIVATE ${vorbis_SOURCE_DIR}/lib)
+target_link_libraries(shoutvst_vorbis PUBLIC shoutvst_ogg)
+shoutvst_third_party(shoutvst_vorbis)
