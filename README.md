@@ -8,7 +8,7 @@
 
 ## Español
 
-CrkwShout es un plugin VST 3 que emite por internet el sonido de tu programa de audio. Lo envía directamente a un servidor Icecast o SHOUTcast, sin grabar la salida del equipo con otro programa.
+CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa de audio. Lo envía directamente a un servidor Icecast o SHOUTcast, sin grabar la salida del equipo con otro programa.
 
 ![Ventana de CrkwShout durante una emisión](docs/images/directo-es.png)
 
@@ -98,7 +98,7 @@ Se distribuye con licencia [GPL-3.0](LICENSE). Las bibliotecas que usa están en
 
 ## English
 
-CrkwShout is a VST 3 plug-in that streams the sound of your audio software over the internet. It sends it straight to an Icecast or SHOUTcast server, with no other program to capture the computer's output.
+CrkwShout is a VST® 3 plug-in that streams the sound of your audio software over the internet. It sends it straight to an Icecast or SHOUTcast server, with no other program to capture the computer's output.
 
 ![CrkwShout's window during a broadcast](docs/images/directo-en.png)
 

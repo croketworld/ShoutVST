@@ -6,11 +6,13 @@ lang: es-ES
 
 # Qué hace
 
-CrkwShout emite por internet el sonido de tu programa de audio. Es un efecto: el sonido pasa por él sin cambiar y, a la vez, se envía a un servidor Icecast o SHOUTcast. Quien quiera escucharte se conecta a ese servidor.
+CrkwShout emite por internet el sonido de tu programa de audio. Es un efecto VST® 3 para Windows de 64 bits: el sonido pasa por él sin cambiar y, a la vez, se envía a un servidor Icecast o SHOUTcast. Quien quiera escucharte se conecta a ese servidor.
 
 # Instalar
 
 Copia la carpeta `CrkwShout.vst3` entera en `C:\Program Files\Common Files\VST3`. Después, busca los plugins nuevos en tu programa de audio y añade CrkwShout como efecto en la pista principal.
+
+Para quitarlo, cierra el programa de audio y borra esa carpeta.
 
 # Emitir
 
@@ -45,12 +47,19 @@ Escribe en **Lo que suena ahora** y pulsa **Enviar título**. La emisión no se 
 
 La lista de calidades cambia con el formato y la frecuencia: solo salen las que valen.
 
+Los demás ajustes se guardan con tu proyecto de audio.
+
 **La contraseña no se guarda en el proyecto.** Hay que escribirla cada vez que lo abres. Así no la compartes sin querer al pasar el proyecto a otra persona.
 
 # Avisos
 
 | Aviso | Qué hacer |
 | --- | --- |
+| Escribe el servidor, el punto de montaje o la contraseña. | Falta ese dato |
+| El puerto debe ser un número entre 1 y 65535. | Corrígelo. Si no sabes cuál es, prueba con 8000 |
+| Esa calidad no vale para este formato y frecuencia. | Elige otra de la lista |
+| Esa frecuencia no vale. | Elige 44100 o 48000 |
+| No se ha podido preparar el sonido. | Prueba con otro formato, calidad o frecuencia |
 | No se puede conectar. Revisa el servidor y el puerto. | Comprueba los dos y que el servidor esté encendido |
 | El servidor no acepta estos datos | Revisa el usuario, la contraseña y el punto de montaje. También pasa si otra persona ya emite en ese punto |
 | El servidor no responde. | Espera un poco y vuelve a conectar |
@@ -59,6 +68,10 @@ La lista de calidades cambia con el formato y la frecuencia: solo salen las que 
 | Este protocolo solo admite MP3. | Cambia el formato a MP3 |
 | Se ha perdido parte del sonido. | A tus oyentes les ha faltado un trozo. Tu proyecto no se ve afectado |
 | El servidor no ha aceptado el título. | La emisión sigue. Prueba a enviarlo otra vez |
+
+# Quién puede encontrar tu emisión
+
+CrkwShout pide al servidor que anuncie tu emisión en los directorios públicos, y no se puede cambiar desde la ventana. Si no quieres que aparezca, pide a quien lleva el servidor que lo desactive.
 
 # Seguridad
 

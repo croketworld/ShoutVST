@@ -6,11 +6,13 @@ lang: en-GB
 
 # What it does
 
-CrkwShout streams the sound of your audio software over the internet. It is an effect: the sound passes through it unchanged and, at the same time, goes to an Icecast or SHOUTcast server. Anyone who wants to listen connects to that server.
+CrkwShout streams the sound of your audio software over the internet. It is a VST® 3 effect for 64-bit Windows: the sound passes through it unchanged and, at the same time, goes to an Icecast or SHOUTcast server. Anyone who wants to listen connects to that server.
 
 # Installing
 
 Copy the whole `CrkwShout.vst3` folder to `C:\Program Files\Common Files\VST3`. Then scan for new plug-ins in your audio software and add CrkwShout as an effect on the master track.
+
+To remove it, close your audio software and delete that folder.
 
 # Going live
 
@@ -45,12 +47,19 @@ Type in **Now playing** and click **Send title**. The broadcast does not stop.
 
 The list of bitrates changes with the format and the sample rate: it only shows the ones that work.
 
+The other settings are saved with your audio project.
+
 **The password is not saved in the project.** You have to enter it each time you open it. That way you do not share it by accident when you give the project to someone else.
 
 # Messages
 
 | Message | What to do |
 | --- | --- |
+| Enter the server, the mount point or the password. | That detail is missing |
+| The port must be a number between 1 and 65535. | Correct it. If you do not know it, try 8000 |
+| That bitrate does not work with this format and sample rate. | Choose another one from the list |
+| That sample rate does not work. | Choose 44100 or 48000 |
+| The audio could not be prepared. | Try another format, bitrate or sample rate |
 | Cannot connect. Check the server and the port. | Check both, and that the server is running |
 | The server rejects these details | Check the user name, password and mount point. It also happens if someone else is already live on that mount point |
 | The server does not answer. | Wait a little and connect again |
@@ -59,6 +68,10 @@ The list of bitrates changes with the format and the sample rate: it only shows 
 | This protocol only accepts MP3. | Change the format to MP3 |
 | Part of the audio was lost. | Your listeners missed a piece. Your project is not affected |
 | The server did not accept the title. | The broadcast goes on. Try sending it again |
+
+# Who can find your broadcast
+
+CrkwShout asks the server to list your broadcast in the public directories, and you cannot change this from the window. If you do not want it listed, ask whoever runs the server to turn it off.
 
 # Security
 
