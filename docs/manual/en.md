@@ -31,6 +31,14 @@ When you see **Live** at the bottom, you are on air. The settings cannot be chan
 
 Type in **Now playing** and click **Send title**. The broadcast does not stop.
 
+# If the broadcast is cut
+
+Tick **Reconnect if the connection drops** before going live and CrkwShout will try by itself, first after 2 seconds and then with longer waits, of up to 30 seconds. Meanwhile you will see **Reconnecting…**. Whatever plays during that time is not broadcast.
+
+It keeps trying until it succeeds or you click **Disconnect**. It stops earlier if the server rejects your details several times in a row. If the first connection fails, it is not repeated: check the message.
+
+The box is not ticked at first, and it is saved with the project.
+
 # The fields
 
 | Field | What to enter |
@@ -63,7 +71,7 @@ The other settings are saved with your audio project.
 | Cannot connect. Check the server and the port. | Check both, and that the server is running |
 | The server rejects these details | Check the user name, password and mount point. It also happens if someone else is already live on that mount point |
 | The server does not answer. | Wait a little and connect again |
-| The connection was lost. | Click **Connect** again: it does not reconnect by itself |
+| The connection was lost. | Click **Connect** again, or tick **Reconnect if the connection drops** to have it done for you |
 | The network is too slow for this bitrate. | Choose a lower bitrate |
 | This protocol only accepts MP3. | Change the format to MP3 |
 | Part of the audio was lost. | Your listeners missed a piece. Your project is not affected |

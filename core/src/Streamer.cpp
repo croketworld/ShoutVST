@@ -1,12 +1,14 @@
 #include "crkwshout/Streamer.h"
 
 #include "crkwshout/EncoderFactory.h"
+#include "crkwshout/RetryPlan.h"
 #include "crkwshout/SettingsValidator.h"
 #include "crkwshout/ShoutConnection.h"
 
 #include <algorithm>
 #include <cmath>
 #include <exception>
+#include <initializer_list>
 #include <utility>
 
 namespace crkwshout {
@@ -59,6 +61,7 @@ StreamError Streamer::connect(const Settings& settings)
     stopping_.store(false);
     lostFrames_.store(0);
     titleRejected_.store(false);
+    isTitleChanged_ = false;
     error_.store(StreamError::None);
     state_.store(StreamState::Connecting);
     thread_ = std::thread(&Streamer::run, this, settings);
@@ -68,10 +71,9 @@ StreamError Streamer::connect(const Settings& settings)
 void Streamer::disconnect() noexcept
 {
     stopping_.store(true);
-    auto expected = StreamState::Live;
-    if (state_.compare_exchange_strong(expected, StreamState::Stopping)) return;
-    expected = StreamState::Connecting;
-    state_.compare_exchange_strong(expected, StreamState::Stopping);
+    for (auto expected : {StreamState::Live, StreamState::Connecting, StreamState::Reconnecting}) {
+        if (state_.compare_exchange_strong(expected, StreamState::Stopping)) return;
+    }
 }
 
 void Streamer::updateTitle(const std::string& title)
@@ -102,10 +104,7 @@ void Streamer::run(Settings settings)
 {
     StreamError result = StreamError::EncoderFailed;
     try {
-        const auto connection = makeConnection_();
-        connection->open(settings);
-        result = broadcast(*connection, settings);
-        connection->close();
+        result = keepBroadcasting(settings);
     } catch (const std::exception&) {
         // Out of memory, most likely: the audio program must go on.
         result = StreamError::EncoderFailed;
@@ -115,13 +114,68 @@ void Streamer::run(Settings settings)
     state_.store(StreamState::Stopped);
 }
 
+StreamError Streamer::keepBroadcasting(Settings& settings)
+{
+    RetryPlan plan(times_);
+    while (true) {
+        liveSince_.reset();
+        const auto result = broadcastOnce(settings);
+        if (liveSince_) plan.wasLive(std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - *liveSince_));
+        if (!settings.reconnect || stopping_.load()) return result;
+
+        const auto pause = plan.next(result);
+        if (!pause) return result;
+        if (!waitToRetry(*pause)) return StreamError::None;
+    }
+}
+
+StreamError Streamer::broadcastOnce(Settings& settings)
+{
+    const auto connection = makeConnection_();
+    connection->open(settings);
+    const auto result = broadcast(*connection, settings);
+    accepting_.store(false, std::memory_order_release);
+    connection->close();
+    return result;
+}
+
+void Streamer::goLive()
+{
+    liveSince_ = Clock::now();
+    for (auto expected : {StreamState::Connecting, StreamState::Reconnecting}) {
+        if (state_.compare_exchange_strong(expected, StreamState::Live)) return;
+    }
+}
+
+/// In MP3 a new connection starts without the title that was sent during the last one.
+void Streamer::repeatTitle(const Settings& settings)
+{
+    if (!isTitleChanged_ || settings.format != AudioFormat::Mp3) return;
+    const std::scoped_lock lock(titleMutex_);
+    if (!nextTitle_) nextTitle_ = settings.title;
+}
+
+/// Returns false if the user ends the broadcast in the meantime.
+bool Streamer::waitToRetry(std::chrono::milliseconds pause)
+{
+    auto expected = StreamState::Live;
+    state_.compare_exchange_strong(expected, StreamState::Reconnecting);
+
+    const auto limit = Clock::now() + pause;
+    while (!stopping_.load()) {
+        if (Clock::now() >= limit) return true;
+        std::this_thread::sleep_for(times_.pause);
+    }
+    return false;
+}
+
 StreamError Streamer::broadcast(IConnection& connection, Settings& settings)
 {
     const auto problem = waitForConnection(connection);
     if (problem != StreamError::None || stopping_.load()) return problem;
 
-    auto expected = StreamState::Connecting;
-    state_.compare_exchange_strong(expected, StreamState::Live);
+    goLive();
+    repeatTitle(settings);
 
     auto encoder = createEncoder(settings);
     encoded_.clear();
@@ -194,6 +248,7 @@ void Streamer::applyTitle(IConnection& connection, std::unique_ptr<IEncoder>& en
     if (!title) return;
 
     settings.title = singleLine(*title);
+    isTitleChanged_ = true;
     if (settings.format == AudioFormat::Mp3) {
         titleRejected_.store(!connection.updateTitle(settings.title));
         return;

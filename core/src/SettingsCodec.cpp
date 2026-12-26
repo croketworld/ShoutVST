@@ -101,6 +101,7 @@ void readLine(Settings& settings, std::string_view key, std::string_view value)
 {
     if (key == "protocol") readNamed(protocols, value, settings.protocol);
     if (key == "format") readNamed(formats, value, settings.format);
+    if (key == "reconnect") settings.reconnect = value == "1";
     for (const auto& [name, member] : textFields) {
         if (name == key) settings.*member = unescape(value);
     }
@@ -125,6 +126,7 @@ std::string encodeSettings(const Settings& settings)
     text.push_back('\n');
     writeLine(text, "protocol", nameOf(protocols, settings.protocol));
     writeLine(text, "format", nameOf(formats, settings.format));
+    writeLine(text, "reconnect", settings.reconnect ? "1" : "0");
     for (const auto& [name, member] : textFields) writeLine(text, name, escape(settings.*member));
     for (const auto& [name, member] : numberFields) writeLine(text, name, std::to_string(settings.*member));
     return text;

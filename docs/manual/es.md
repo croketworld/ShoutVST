@@ -31,6 +31,14 @@ Cuando abajo pone **En directo**, estás emitiendo. Mientras tanto los ajustes n
 
 Escribe en **Lo que suena ahora** y pulsa **Enviar título**. La emisión no se corta.
 
+# Si se corta la emisión
+
+Marca **Volver a conectar si se corta** antes de emitir y CrkwShout lo intentará solo, primero a los 2 segundos y después con esperas más largas, de hasta 30 segundos. Mientras tanto verás **Volviendo a conectar…**. Lo que suene en ese rato no se emite.
+
+Sigue intentándolo hasta que lo consiga o pulses **Desconectar**. Se para antes si el servidor rechaza tus datos varias veces seguidas. Si la primera conexión falla, no se repite: revisa el aviso.
+
+La casilla viene sin marcar y se guarda con el proyecto.
+
 # Los campos
 
 | Campo | Qué escribir |
@@ -63,7 +71,7 @@ Los demás ajustes se guardan con tu proyecto de audio.
 | No se puede conectar. Revisa el servidor y el puerto. | Comprueba los dos y que el servidor esté encendido |
 | El servidor no acepta estos datos | Revisa el usuario, la contraseña y el punto de montaje. También pasa si otra persona ya emite en ese punto |
 | El servidor no responde. | Espera un poco y vuelve a conectar |
-| Se ha perdido la conexión. | Pulsa **Conectar** otra vez: no se hace solo |
+| Se ha perdido la conexión. | Pulsa **Conectar** otra vez, o marca **Volver a conectar si se corta** para que lo haga solo |
 | La red va demasiado lenta para esta calidad. | Elige una calidad menor |
 | Este protocolo solo admite MP3. | Cambia el formato a MP3 |
 | Se ha perdido parte del sonido. | A tus oyentes les ha faltado un trozo. Tu proyecto no se ve afectado |

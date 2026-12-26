@@ -8,6 +8,7 @@
 #include "crkwshout/StreamerTimes.h"
 
 #include <atomic>
+#include <chrono>
 #include <functional>
 #include <memory>
 #include <mutex>
@@ -56,7 +57,12 @@ public:
 
 private:
     void run(Settings settings);
+    StreamError keepBroadcasting(Settings& settings);
+    StreamError broadcastOnce(Settings& settings);
     StreamError broadcast(IConnection& connection, Settings& settings);
+    void goLive();
+    void repeatTitle(const Settings& settings);
+    bool waitToRetry(std::chrono::milliseconds pause);
     StreamError waitForConnection(IConnection& connection);
     StreamError sendAudio(IConnection& connection, IEncoder& encoder, Settings& settings);
     bool encodeWaiting(IEncoder& encoder);
@@ -70,6 +76,8 @@ private:
     AudioRing ring_;
     std::vector<float> audio_;
     std::vector<std::uint8_t> encoded_;
+    std::optional<std::chrono::steady_clock::time_point> liveSince_;
+    bool isTitleChanged_ = false;
 
     std::atomic<int> inputRate_{44100};
     std::atomic<bool> stopping_{false};

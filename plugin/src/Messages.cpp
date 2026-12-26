@@ -86,7 +86,7 @@ void writeStatus(IMessage& message, const StreamStatus& status)
 
 std::optional<StreamStatus> readStatus(IMessage& message)
 {
-    const auto state = readNumber(message, stateKey, static_cast<Steinberg::int64>(StreamState::Stopping));
+    const auto state = readNumber(message, stateKey, static_cast<Steinberg::int64>(StreamState::Reconnecting));
     const auto error = readNumber(message, errorKey, static_cast<Steinberg::int64>(StreamError::NetworkTooSlow));
     const auto lost = readNumber(message, lostKey, Steinberg::kMaxInt64);
     const auto rejected = readNumber(message, rejectedKey, 1);

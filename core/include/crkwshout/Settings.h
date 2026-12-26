@@ -15,6 +15,7 @@ struct Settings {
     std::string password;
     std::string mount = "/live";
     Protocol protocol = Protocol::Icecast;
+    bool reconnect = false; ///< Connects again by itself if a broadcast is cut.
 
     AudioFormat format = AudioFormat::Mp3;
     int bitrate = 96;

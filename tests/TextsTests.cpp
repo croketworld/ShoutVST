@@ -41,6 +41,9 @@ TEST_CASE("The status line says what matters")
     CHECK(describe(status, Language::Spanish) == "Se ha perdido la conexión.");
     status = {StreamState::Live, StreamError::None, 0, false};
     CHECK(describe(status, Language::English) == "Live");
+    status.state = StreamState::Reconnecting;
+    CHECK(describe(status, Language::Spanish) == "Se ha cortado la emisión. Volviendo a conectar…");
+    status.state = StreamState::Live;
     status.lostFrames = 5;
     status.titleRejected = true;
     CHECK(describe(status, Language::English) == "Live. Part of the audio was lost. The server did not accept the title.");

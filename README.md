@@ -28,6 +28,7 @@ CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa d
 - **Icecast**, Icecast 1.x, **SHOUTcast** y RoarAudio.
 - **Datos de la emisión:** nombre, web, género, artista, título y descripción.
 - **Título en directo:** cambia lo que suena sin cortar la emisión.
+- **Reconexión automática**, si la activas: tras un corte vuelve a conectar sola.
 - **No frena tu proyecto:** el sonido no espera a la red ni al codificador.
 - **Explica los fallos:** si no conecta o se corta, dice por qué.
 - **Los ajustes se guardan con el proyecto**, menos la contraseña.
@@ -37,7 +38,11 @@ CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa d
 
 ### Compilar
 
-Todavía no hay descargas. Necesitas [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) 3.25 o posterior y [Visual Studio](https://visualstudio.microsoft.com/) con las herramientas de C++. CMake descarga las dependencias en una versión fija.
+Todavía no hay descargas. CMake baja las dependencias en una versión fija.
+
+#### Windows
+
+Necesitas [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) 3.25 o posterior y [Visual Studio](https://visualstudio.microsoft.com/) con las herramientas de C++.
 
 ```powershell
 git clone https://github.com/croketworld/CrkwShout.git
@@ -47,6 +52,23 @@ cmake --build build --config Release --target crkwshout
 ```
 
 El plugin queda en `build\VST3\Release\CrkwShout.vst3`. Para instalarlo, copia esa carpeta entera en `C:\Program Files\Common Files\VST3` y vuelve a buscar plugins en tu programa de audio.
+
+#### Linux
+
+En Ubuntu 24.04:
+
+```bash
+sudo apt install build-essential git cmake pkg-config libwayland-dev wayland-protocols \
+  libx11-dev libfreetype-dev libxcb1-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev \
+  libxcb-xkb-dev libxkbcommon-dev libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev \
+  libpango1.0-dev libfontconfig1-dev libgtkmm-3.0-dev
+git clone https://github.com/croketworld/CrkwShout.git
+cd CrkwShout
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target crkwshout
+```
+
+El plugin queda en `build/VST3/Release/CrkwShout.vst3`. Para instalarlo, copia esa carpeta entera en `~/.vst3`.
 
 <a id="es-uso"></a>
 
@@ -64,10 +86,10 @@ El [manual de usuario](docs/manual/es.md) explica cada campo y cada aviso.
 ### Límites
 
 - La conexión con el servidor no va cifrada: la contraseña viaja sin proteger. Úsala en una red de confianza y no la repitas en otros sitios.
-- Si la conexión se corta, hay que pulsar **Conectar** otra vez.
+- Lo que suena mientras no hay conexión no se emite después.
 - La emisión pide aparecer en los directorios públicos del servidor.
 - Hay que escribir la contraseña cada vez que abres el proyecto.
-- El código está pensado también para Linux, pero ahí no se ha compilado.
+- En Linux todavía no se ha probado dentro de un programa de audio.
 
 <a id="es-pruebas"></a>
 
@@ -118,6 +140,7 @@ CrkwShout is a VST® 3 plug-in that streams the sound of your audio software ove
 - **Icecast**, Icecast 1.x, **SHOUTcast** and RoarAudio.
 - **Stream details:** name, website, genre, artist, title and description.
 - **Live title:** change what is playing without stopping the broadcast.
+- **Automatic reconnection**, if you turn it on: after a cut it connects again by itself.
 - **Does not hold up your project:** the audio never waits for the network or the encoder.
 - **Explains what went wrong** if it cannot connect or the connection is lost.
 - **Settings are saved with the project**, except the password.
@@ -127,7 +150,11 @@ CrkwShout is a VST® 3 plug-in that streams the sound of your audio software ove
 
 ### Building
 
-There are no downloads yet. You need [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) 3.25 or later and [Visual Studio](https://visualstudio.microsoft.com/) with the C++ tools. CMake downloads the dependencies at a fixed version.
+There are no downloads yet. CMake fetches the dependencies at a fixed version.
+
+#### Windows
+
+You need [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) 3.25 or later and [Visual Studio](https://visualstudio.microsoft.com/) with the C++ tools.
 
 ```powershell
 git clone https://github.com/croketworld/CrkwShout.git
@@ -137,6 +164,23 @@ cmake --build build --config Release --target crkwshout
 ```
 
 The plug-in is written to `build\VST3\Release\CrkwShout.vst3`. To install it, copy that whole folder to `C:\Program Files\Common Files\VST3` and scan for plug-ins again in your audio software.
+
+#### Linux
+
+On Ubuntu 24.04:
+
+```bash
+sudo apt install build-essential git cmake pkg-config libwayland-dev wayland-protocols \
+  libx11-dev libfreetype-dev libxcb1-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev \
+  libxcb-xkb-dev libxkbcommon-dev libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev \
+  libpango1.0-dev libfontconfig1-dev libgtkmm-3.0-dev
+git clone https://github.com/croketworld/CrkwShout.git
+cd CrkwShout
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target crkwshout
+```
+
+The plug-in is written to `build/VST3/Release/CrkwShout.vst3`. To install it, copy that whole folder to `~/.vst3`.
 
 <a id="en-use"></a>
 
@@ -154,10 +198,10 @@ The [user manual](docs/manual/en.md) explains every field and every message.
 ### Limits
 
 - The connection to the server is not encrypted: the password travels unprotected. Use it on a network you trust and do not reuse that password elsewhere.
-- If the connection is lost, you have to click **Connect** again.
+- Whatever plays while there is no connection is not broadcast later.
 - The broadcast asks to be listed in the server's public directories.
 - You have to enter the password each time you open the project.
-- The code is also meant for Linux, but it has not been built there.
+- On Linux it has not yet been tested in audio software.
 
 <a id="en-tests"></a>
 

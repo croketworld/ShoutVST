@@ -49,6 +49,7 @@ private:
     void buildAudio();
     void buildDetails();
     void buildNowPlaying();
+    void buildReconnect();
     void buildFooter();
 
     void addPanel(const VSTGUI::CRect& place, TextId title);
@@ -86,6 +87,7 @@ private:
     VSTGUI::COptionMenu* format_ = nullptr;
     VSTGUI::COptionMenu* sampleRate_ = nullptr;
     VSTGUI::COptionMenu* bitrate_ = nullptr;
+    VSTGUI::CCheckBox* reconnect_ = nullptr;
     VSTGUI::CTextButton* connect_ = nullptr;
     VSTGUI::CTextButton* disconnect_ = nullptr;
     VSTGUI::CTextButton* sendTitle_ = nullptr;

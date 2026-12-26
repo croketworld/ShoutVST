@@ -16,6 +16,7 @@ enum class TextId {
     About, SourceCode, ReportProblem, Close, Version, Credits,
     PasswordNotSaved,
     Stopped, Connecting, Live, Stopping, LostAudio, TitleRejected,
+    Reconnect, Reconnecting,
     Count
 };
 

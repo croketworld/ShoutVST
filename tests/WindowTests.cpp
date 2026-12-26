@@ -237,6 +237,18 @@ TEST_CASE("Only the bitrates that work are offered")
     CHECK(std::to_string(plugin.controller->settings().bitrate) == bitrate->getCurrent()->getTitle().getString());
 }
 
+TEST_CASE("Connecting again after a cut is off until the user asks for it")
+{
+    PluginPair plugin;
+    const Window window(*plugin.controller, Language::Spanish);
+    CHECK_FALSE(plugin.controller->settings().reconnect);
+    window.click(378, 433);
+    CHECK(Window::until([&] { return plugin.controller->settings().reconnect; }));
+    CHECK(window.at<CCheckBox>(378, 433)->getValue() == 1.0F);
+    window.click(378, 433);
+    CHECK(Window::until([&] { return !plugin.controller->settings().reconnect; }));
+}
+
 TEST_CASE("Wrong data is told in the window")
 {
     PluginPair plugin;

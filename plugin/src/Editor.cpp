@@ -132,6 +132,7 @@ bool PLUGIN_API Editor::open(void* parent, const PlatformType& platformType)
     buildAudio();
     buildDetails();
     buildNowPlaying();
+    buildReconnect();
     buildFooter();
     if (!frame->open(parent, platformType)) {
         close();
@@ -214,9 +215,22 @@ void Editor::buildDetails()
 void Editor::buildNowPlaying()
 {
     constexpr CCoord top = 294;
-    addPanel(box(rightPanel, top, panelWidth, 154), TextId::CurrentTitle);
+    addPanel(box(rightPanel, top, panelWidth, 116), TextId::CurrentTitle);
     title_ = addEdit(box(rightPanel + 12, top + 34, panelWidth - 24, 26), [this] { nowPlaying_ = singleLine(title_->getText().getString()); });
     sendTitle_ = addButton(*frame, box(rightPanel + 12, top + 72, 130, 32), TextId::SendTitle, plainColour, [this] { controller_.sendTitle(nowPlaying_); });
+}
+
+void Editor::buildReconnect()
+{
+    reconnect_ = new CCheckBox(box(rightPanel + 12, 420, panelWidth - 24, 26), this, -1, text(TextId::Reconnect, language_));
+    reconnect_->setFont(font(13));
+    reconnect_->setFontColor(textColour);
+    reconnect_->setBoxFillColor(fieldColour);
+    reconnect_->setBoxFrameColor(lineColour);
+    reconnect_->setCheckMarkColor(textColour);
+    frame->addView(reconnect_);
+    onChange(reconnect_, [this] { store(); });
+    settingControls_.push_back(reconnect_);
 }
 
 void Editor::buildFooter()
@@ -323,6 +337,8 @@ void Editor::load()
     for (const auto& [edit, member] : textFields_) edit->setText((settings.*member).c_str());
     port_->setText(settings.port < 0 ? "" : std::to_string(settings.port).c_str());
     protocol_->setCurrent(static_cast<int32_t>(settings.protocol));
+    reconnect_->setValue(settings.reconnect ? reconnect_->getMax() : reconnect_->getMin());
+    reconnect_->invalid();
     format_->setCurrent(static_cast<int32_t>(settings.format));
     sampleRate_->setCurrent(indexOf(acceptedSampleRates(), settings.sampleRate));
     title_->setText(nowPlaying_.c_str());
@@ -355,6 +371,7 @@ void Editor::store()
     for (const auto& [edit, member] : textFields_) settings.*member = singleLine(edit->getText().getString());
     settings.port = parseNumber(port_->getText().getString());
     settings.protocol = static_cast<Protocol>(std::max(protocol_->getCurrentIndex(), 0));
+    settings.reconnect = reconnect_->getValue() == reconnect_->getMax();
     settings.format = static_cast<AudioFormat>(std::max(format_->getCurrentIndex(), 0));
     settings.sampleRate = acceptedSampleRates()[static_cast<std::size_t>(std::max(sampleRate_->getCurrentIndex(), 0))];
     const auto chosen = static_cast<std::size_t>(std::max(bitrate_->getCurrentIndex(), 0));
@@ -381,7 +398,7 @@ void Editor::showStatus(const StreamStatus& status)
     const auto isStopped = status.state == StreamState::Stopped;
     for (auto* control : settingControls_) allow(*control, isStopped);
     allow(*connect_, isStopped);
-    allow(*disconnect_, status.state == StreamState::Connecting || status.state == StreamState::Live);
+    allow(*disconnect_, !isStopped && status.state != StreamState::Stopping);
     allow(*sendTitle_, status.state == StreamState::Live);
 }
 

@@ -7,7 +7,7 @@
 namespace crkwshout {
 
 /// What the broadcast is doing.
-enum class StreamState { Stopped, Connecting, Live, Stopping };
+enum class StreamState { Stopped, Connecting, Live, Stopping, Reconnecting };
 
 /// What the window needs to know about the broadcast.
 struct StreamStatus {

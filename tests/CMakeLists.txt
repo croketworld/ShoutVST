@@ -4,7 +4,9 @@ add_executable(crkwshout_tests
   Signals.cpp
   AudioRingTests.cpp
   EncoderTests.cpp
+  ReconnectionTests.cpp
   ResamplerTests.cpp
+  RetryPlanTests.cpp
   SettingsCodecTests.cpp
   SettingsValidatorTests.cpp
   ShoutConnectionTests.cpp

@@ -58,7 +58,8 @@ function(crkwshout_own_code target)
   endif()
 endfunction()
 
-# The headers of the SDK do not follow our warnings.
+# The headers of the SDK do not follow our warnings. Other compilers know it
+# because the SDK is added as SYSTEM.
 function(crkwshout_quiet_sdk_headers target)
   if(MSVC)
     target_compile_options(${target} PRIVATE /external:anglebrackets /external:W0 /utf-8)

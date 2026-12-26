@@ -6,7 +6,7 @@ set(SMTG_USE_STATIC_CRT ON CACHE BOOL "" FORCE)
 set(VSTGUI_STANDALONE OFF CACHE BOOL "" FORCE)
 set(VSTGUI_TOOLS OFF CACHE BOOL "" FORCE)
 set(VSTGUI_UISCRIPTING OFF CACHE BOOL "" FORCE)
-add_subdirectory(${vst3sdk_SOURCE_DIR} ${vst3sdk_BINARY_DIR} EXCLUDE_FROM_ALL)
+add_subdirectory(${vst3sdk_SOURCE_DIR} ${vst3sdk_BINARY_DIR} EXCLUDE_FROM_ALL SYSTEM)
 smtg_enable_vst3_sdk()
 
 add_library(crkwshout_plugin_code STATIC

@@ -13,6 +13,7 @@ TEST_CASE("The settings come back as they were saved, without the password")
     settings.password = "secreta";
     settings.protocol = Protocol::RoarAudio;
     settings.format = AudioFormat::OggVorbis;
+    settings.reconnect = true;
     settings.bitrate = 128;
     settings.sampleRate = 48000;
     settings.artist = "Peña \\ Cía";
@@ -43,4 +44,5 @@ TEST_CASE("What is missing, unknown or damaged does not prevent reading the rest
     CHECK(read->port == -1);
     CHECK(read->protocol == Protocol::Icecast);
     CHECK(read->mount == "/live");
+    CHECK_FALSE(read->reconnect);
 }

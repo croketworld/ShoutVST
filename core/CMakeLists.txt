@@ -4,6 +4,7 @@ add_library(crkwshout_core STATIC
   src/Language.cpp
   src/Mp3Encoder.cpp
   src/Resampler.cpp
+  src/RetryPlan.cpp
   src/SettingsCodec.cpp
   src/SettingsValidator.cpp
   src/ShoutConnection.cpp

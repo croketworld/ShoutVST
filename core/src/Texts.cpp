@@ -46,6 +46,8 @@ constexpr std::array<Pair, static_cast<std::size_t>(TextId::Count)> texts{{
     {"Terminando la emisión…", "Ending the broadcast…"},
     {"Se ha perdido parte del sonido.", "Part of the audio was lost."},
     {"El servidor no ha aceptado el título.", "The server did not accept the title."},
+    {"Volver a conectar si se corta", "Reconnect if the connection drops"},
+    {"Se ha cortado la emisión. Volviendo a conectar…", "The broadcast was cut. Reconnecting…"},
 }};
 
 constexpr std::array<Pair, 14> errors{{
@@ -78,6 +80,7 @@ const char* stateText(StreamState state, Language language)
     case StreamState::Connecting: return text(TextId::Connecting, language);
     case StreamState::Live: return text(TextId::Live, language);
     case StreamState::Stopping: return text(TextId::Stopping, language);
+    case StreamState::Reconnecting: return text(TextId::Reconnecting, language);
     default: return text(TextId::Stopped, language);
     }
 }
