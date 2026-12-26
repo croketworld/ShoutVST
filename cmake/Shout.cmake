@@ -58,6 +58,12 @@ crkwshout_patch_shout(common/net/sock.c
   "            else\n                break;\n        }\n        ai = ai->ai_next;\n    }\n    if (head) freeaddrinfo (head);"
   "            else if (!ai->ai_next || sock_connected (sock, 2) == 1)\n                break;\n            else\n            {\n                sock_close (sock);\n                sock = SOCK_ERROR;\n            }\n        }\n        ai = ai->ai_next;\n    }\n    if (head) freeaddrinfo (head);")
 
+# On Linux, writing to a server that has closed ends the whole program with
+# SIGPIPE, audio program included. It has to be an ordinary error.
+crkwshout_patch_shout(common/net/sock.c
+  "    return send(sock, buff, len, 0);"
+  "#ifdef MSG_NOSIGNAL\n    return send(sock, buff, len, MSG_NOSIGNAL);\n#else\n    return send(sock, buff, len, 0);\n#endif")
+
 # CrkwShout never sends WebM, and that file does not build with Visual Studio.
 set(shout_sources ${shout_build_dir}/src/common/net/sock.c ${CMAKE_CURRENT_SOURCE_DIR}/cmake/shout/no_webm.c ${shout_build_dir}/src/shout.c ${shout_build_dir}/src/proto_http.c)
 foreach(name IN ITEMS util queue connection legacy icy proto_xaudiocast proto_icy proto_roaraudio
