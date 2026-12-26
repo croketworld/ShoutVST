@@ -40,7 +40,7 @@ CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa d
 Todavía no hay descargas. Necesitas [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) 3.25 o posterior y [Visual Studio](https://visualstudio.microsoft.com/) con las herramientas de C++. CMake descarga las dependencias en una versión fija.
 
 ```powershell
-git clone https://github.com/croketworld/ShoutVST.git CrkwShout
+git clone https://github.com/croketworld/CrkwShout.git
 cd CrkwShout
 cmake -S . -B build -A x64
 cmake --build build --config Release --target crkwshout
@@ -90,7 +90,7 @@ Usan un servidor simulado en el propio equipo y no reproducen sonido. También p
 
 Se distribuye con licencia [GPL-3.0](LICENSE). Las bibliotecas que usa están en [THIRD-PARTY.md](THIRD-PARTY.md). VST es una marca registrada de Steinberg Media Technologies GmbH.
 
-[Informar de un problema](https://github.com/croketworld/ShoutVST/issues/new)
+[Informar de un problema](https://github.com/croketworld/CrkwShout/issues/new)
 
 ---
 
@@ -130,7 +130,7 @@ CrkwShout is a VST® 3 plug-in that streams the sound of your audio software ove
 There are no downloads yet. You need [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) 3.25 or later and [Visual Studio](https://visualstudio.microsoft.com/) with the C++ tools. CMake downloads the dependencies at a fixed version.
 
 ```powershell
-git clone https://github.com/croketworld/ShoutVST.git CrkwShout
+git clone https://github.com/croketworld/CrkwShout.git
 cd CrkwShout
 cmake -S . -B build -A x64
 cmake --build build --config Release --target crkwshout
@@ -180,4 +180,4 @@ They use a simulated server on the same computer and play no sound. They also ru
 
 Distributed under the [GPL-3.0](LICENSE) licence. The libraries it uses are listed in [THIRD-PARTY.md](THIRD-PARTY.md). VST is a registered trademark of Steinberg Media Technologies GmbH.
 
-[Report a problem](https://github.com/croketworld/ShoutVST/issues/new)
+[Report a problem](https://github.com/croketworld/CrkwShout/issues/new)

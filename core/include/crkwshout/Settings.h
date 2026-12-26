@@ -21,7 +21,7 @@ struct Settings {
     int sampleRate = 44100;
 
     std::string name = "CrkwShout Stream";
-    std::string url = "https://github.com/croketworld/ShoutVST";
+    std::string url = "https://github.com/croketworld/CrkwShout";
     std::string genre;
     std::string artist;
     std::string title;

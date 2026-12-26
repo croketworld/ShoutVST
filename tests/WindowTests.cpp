@@ -298,8 +298,8 @@ TEST_CASE("The page about the plug-in opens, links and closes")
         }
     }
     REQUIRE(pages.size() == 8);
-    CHECK(pages[0] == "https://github.com/croketworld/ShoutVST");
-    CHECK(pages[1] == "https://github.com/croketworld/ShoutVST/issues/new");
+    CHECK(pages[0] == "https://github.com/croketworld/CrkwShout");
+    CHECK(pages[1] == "https://github.com/croketworld/CrkwShout/issues/new");
 }
 
 TEST_CASE("Another project changes the window, and it can be opened again")
