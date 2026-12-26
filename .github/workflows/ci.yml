@@ -18,14 +18,8 @@ jobs:
     timeout-minutes: 60
 
     steps:
-      # actions/checkout cannot read repositories that use SHA-256.
       - name: Get the code
-        shell: bash
-        run: |
-          git init --quiet --object-format=sha256 .
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          git fetch --quiet --depth 1 origin "$GITHUB_REF"
-          git checkout --quiet FETCH_HEAD
+        uses: actions/checkout@v5
 
       - name: Install the Linux libraries
         if: runner.os == 'Linux'
