@@ -27,6 +27,9 @@ public:
 
     bool PLUGIN_API open(void* parent, const VSTGUI::PlatformType& platformType) override;
     void PLUGIN_API close() override;
+#ifdef __linux__
+    Steinberg::tresult PLUGIN_API isPlatformTypeSupported(Steinberg::FIDString type) override;
+#endif
     Steinberg::tresult PLUGIN_API setContentScaleFactor(ScaleFactor factor) override;
     void valueChanged(VSTGUI::CControl* control) override;
     VSTGUI::CMessageResult notify(VSTGUI::CBaseObject* sender, const char* message) override;
@@ -45,6 +48,7 @@ private:
         std::string Settings::* member;
     };
 
+    bool openFrame(void* parent, const VSTGUI::PlatformType& platformType);
     void buildConnection();
     void buildAudio();
     void buildDetails();

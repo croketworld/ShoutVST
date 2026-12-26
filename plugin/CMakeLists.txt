@@ -8,6 +8,10 @@ set(VSTGUI_TOOLS OFF CACHE BOOL "" FORCE)
 set(VSTGUI_UISCRIPTING OFF CACHE BOOL "" FORCE)
 add_subdirectory(${vst3sdk_SOURCE_DIR} ${vst3sdk_BINARY_DIR} EXCLUDE_FROM_ALL SYSTEM)
 smtg_enable_vst3_sdk()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  include(${PROJECT_SOURCE_DIR}/cmake/SecureTextEdit.cmake)
+  crkwshout_hide_typed_passwords()
+endif()
 
 add_library(crkwshout_plugin_code STATIC
   src/Controller.cpp
@@ -16,6 +20,9 @@ add_library(crkwshout_plugin_code STATIC
   src/OpenPage.cpp
   src/Processor.cpp
   src/StateStream.cpp)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  target_sources(crkwshout_plugin_code PRIVATE src/LinuxRunLoop.cpp)
+endif()
 target_include_directories(crkwshout_plugin_code PUBLIC src)
 target_compile_definitions(crkwshout_plugin_code PUBLIC CRKWSHOUT_VERSION="${PROJECT_VERSION}")
 target_link_libraries(crkwshout_plugin_code PUBLIC crkwshout_core sdk vstgui_support)
@@ -38,6 +45,10 @@ if(CRKWSHOUT_TESTS)
   target_link_libraries(crkwshout_plugin_tests PRIVATE crkwshout_plugin_code crkwshout_sdk_stream sdk_hosting)
   if(WIN32)
     target_link_libraries(crkwshout_plugin_tests PRIVATE ws2_32)
+  else()
+    # The SDK asks for the factory of the plug-in, and GNU ld reads each library once.
+    target_sources(crkwshout_plugin_tests PRIVATE src/Factory.cpp)
+    target_link_libraries(crkwshout_plugin_tests PRIVATE vstgui_support sdk)
   endif()
   crkwshout_own_code(crkwshout_plugin_tests)
   crkwshout_quiet_sdk_headers(crkwshout_plugin_tests)

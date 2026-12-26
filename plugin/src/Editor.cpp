@@ -1,5 +1,8 @@
 #include "Editor.h"
 
+#ifdef __linux__
+#include "LinuxRunLoop.h"
+#endif
 #include "PluginIds.h"
 #include "crkwshout/SettingsValidator.h"
 
@@ -9,6 +12,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstring>
 #include <iterator>
 
 using namespace VSTGUI;
@@ -134,7 +138,7 @@ bool PLUGIN_API Editor::open(void* parent, const PlatformType& platformType)
     buildNowPlaying();
     buildReconnect();
     buildFooter();
-    if (!frame->open(parent, platformType)) {
+    if (!openFrame(parent, platformType)) {
         close();
         return false;
     }
@@ -144,6 +148,25 @@ bool PLUGIN_API Editor::open(void* parent, const PlatformType& platformType)
     refresh();
     return true;
 }
+
+bool Editor::openFrame(void* parent, const PlatformType& platformType)
+{
+#ifdef __linux__
+    VSTGUI::X11::FrameConfig config;
+    config.runLoop = LinuxRunLoop::from(plugFrame);
+    return config.runLoop && frame->open(parent, platformType, &config);
+#else
+    return frame->open(parent, platformType);
+#endif
+}
+
+#ifdef __linux__
+Steinberg::tresult PLUGIN_API Editor::isPlatformTypeSupported(Steinberg::FIDString type)
+{
+    // The SDK says yes to Wayland too, but this window only knows X11.
+    return type && std::strcmp(type, Steinberg::kPlatformTypeX11EmbedWindowID) == 0 ? Steinberg::kResultTrue : Steinberg::kResultFalse;
+}
+#endif
 
 void PLUGIN_API Editor::close()
 {
