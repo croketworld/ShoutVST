@@ -1,0 +1,57 @@
+name: Build and test
+
+permissions:
+  contents: read
+
+on:
+  push:
+  pull_request:
+    branches: [ master, dev ]
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-24.04, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    steps:
+      # actions/checkout cannot read repositories that use SHA-256.
+      - name: Get the code
+        shell: bash
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --depth 1 origin "$GITHUB_REF"
+          git checkout --quiet FETCH_HEAD
+
+      - name: Install the Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy \
+            build-essential git cmake pkg-config libwayland-dev wayland-protocols libx11-dev libfreetype-dev \
+            libxcb1-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev libxkbcommon-dev \
+            libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libfontconfig1-dev \
+            libgtkmm-3.0-dev
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      # The computer of this job is thrown away, so the window tests can open windows.
+      - name: Test
+        env:
+          CRKWSHOUT_DISPOSABLE_WINDOWS: 1
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Window tests
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          CRKWSHOUT_DISPOSABLE_WINDOWS: 1
+        run: '"$(find build -name crkwshout_window_tests.exe | head -1)"'
